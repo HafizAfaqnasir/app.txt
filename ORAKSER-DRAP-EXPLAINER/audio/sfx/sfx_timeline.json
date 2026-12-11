@@ -1,0 +1,150 @@
+[
+ {
+  "kind": "whoosh",
+  "at": 9.4
+ },
+ {
+  "kind": "whoosh",
+  "at": 21.4
+ },
+ {
+  "kind": "whoosh",
+  "at": 37.4
+ },
+ {
+  "kind": "whoosh",
+  "at": 61.4
+ },
+ {
+  "kind": "whoosh",
+  "at": 77.4
+ },
+ {
+  "kind": "whoosh",
+  "at": 95.4
+ },
+ {
+  "kind": "whoosh",
+  "at": 100.4
+ },
+ {
+  "kind": "whoosh",
+  "at": 112.4
+ },
+ {
+  "kind": "tick",
+  "at": 1.2
+ },
+ {
+  "kind": "thump",
+  "at": 3.0
+ },
+ {
+  "kind": "thump",
+  "at": 18.73
+ },
+ {
+  "kind": "thump",
+  "at": 19.67
+ },
+ {
+  "kind": "thump",
+  "at": 20.6
+ },
+ {
+  "kind": "tick",
+  "at": 23.5
+ },
+ {
+  "kind": "tick",
+  "at": 26.1
+ },
+ {
+  "kind": "tick",
+  "at": 28.7
+ },
+ {
+  "kind": "tick",
+  "at": 31.3
+ },
+ {
+  "kind": "tick",
+  "at": 33.9
+ },
+ {
+  "kind": "tick",
+  "at": 43.17
+ },
+ {
+  "kind": "tick",
+  "at": 45.42
+ },
+ {
+  "kind": "tick",
+  "at": 47.67
+ },
+ {
+  "kind": "tick",
+  "at": 49.92
+ },
+ {
+  "kind": "tick",
+  "at": 52.17
+ },
+ {
+  "kind": "tick",
+  "at": 54.42
+ },
+ {
+  "kind": "tick",
+  "at": 56.67
+ },
+ {
+  "kind": "tick",
+  "at": 58.92
+ },
+ {
+  "kind": "tick",
+  "at": 67.0
+ },
+ {
+  "kind": "tick",
+  "at": 68.67
+ },
+ {
+  "kind": "tick",
+  "at": 70.33
+ },
+ {
+  "kind": "tick",
+  "at": 72.0
+ },
+ {
+  "kind": "paper",
+  "at": 80.0
+ },
+ {
+  "kind": "paper",
+  "at": 81.6
+ },
+ {
+  "kind": "paper",
+  "at": 83.2
+ },
+ {
+  "kind": "paper",
+  "at": 84.8
+ },
+ {
+  "kind": "thump",
+  "at": 96.3
+ },
+ {
+  "kind": "thump",
+  "at": 109.5
+ },
+ {
+  "kind": "whoosh",
+  "at": 108.9
+ }
+]
