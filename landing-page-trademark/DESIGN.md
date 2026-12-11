@@ -25,11 +25,14 @@ Screenshot:  The visitor's own brand name on the register card with the sky-blue
   In styles.css the legacy token names --gold / --gold-light now hold red / sky.
 - Type: Playfair Display (display, italic for the accent words) + DM Sans (UI and body).
 - Hero: dark navy like the Orakser website, with sky grid lines and a white form card.
-- Page order: Hero, Trust strip (white bar overlapping the hero, red numbers, cities),
-  Risk (2-3 lines), Trademark services (6 cards), Process (5 steps with time estimates,
-  line draws on scroll), Why Orakser (sticky left column with 01/04 counter + progress bar,
-  cards activate as they reach mid-screen, like the main site), Proof (3 YouTube shorts as
-  click-to-load facades, text reviews, client logo marquee), FAQ, Closer form, Footer.
+- Page order and rhythm (dark / white like the Orakser site): Hero (dark), Trust strip (white,
+  bigger red numbers), Risk (dark, "filing race": you used the name longer, the copycat filed
+  first and becomes owner; shows the brand typed in the hero form), Brands we protect (white
+  logo marquee), Services (dark glass cards with cursor spotlight), Process (white, sticky aside
+  with 01/05 counter, progress bar and an "estimated time" ring that updates as each step
+  reaches mid-screen), Proof (dark, YouTube shorts facades + reviews), FAQ (white), Closer (dark).
+- Motion: headings rise word by word, spring overshoot on cards and buttons, magnetic red
+  CTAs on desktop, red-to-sky scroll progress bar. All disabled under reduced motion.
 - Grid: 12 columns, max 1240px, side padding clamp(20px, 5vw, 64px). The old page had no side
   padding, so content touched the screen edge; every section now sits in `.wrap`.
 - Shape: 14 to 16px radius on cards, 8px on red buttons, 2px on inputs, pill on chips and the chat launcher.
