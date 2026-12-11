@@ -11,22 +11,28 @@
 Idea:        Your brand name, entered on the register.
 Metaphor:    The Trade Marks Register: ruled entries, a class number, an applicant, a seal.
 Signature:   Live register entry in the hero. What the visitor types in the slim form is set
-             in large serif on a register card, and a gold ® seal stamps on it.
+             in large serif on a register card, and a sky-blue ® seal stamps on it.
 Emotion:     Calm authority: this firm files, it does not sell.
 Motion verb: Stamp like a seal, settle like paper.
-Screenshot:  The visitor's own brand name on the register card with the gold seal.
+Screenshot:  The visitor's own brand name on the register card with the sky-blue seal.
 ```
 
 ## System
-- Palette (Orakser brand, same as the main Orakser website): navy-deep #0B1120, navy #14203F,
-  gold #C8960A (buttons, rules), gold-light #E3B23C (accents on navy), gold-deep #8A6207
-  (accent text on light grounds), cream #F9F7F2 ground, cream-2 #F2EDE1 tint, ink #1A1E2B,
-  muted #5C6472, line #E6E0D1.
+- Palette (matches the live site orakser-website.vercel.app): navy-deep #071226, navy #0B1A33,
+  navy-2 #10264A, brand red #E11D2E (buttons, icon tiles, trust numbers), red text #D0142A,
+  sky #38BDF8 (accents on navy, labels, timeline), ground #F5F8FC, tint #EEF3FA, ink #0F1B2D,
+  muted #56637A, line #E1E7F0. Section labels: red dash + sky/blue uppercase tracked text.
+  In styles.css the legacy token names --gold / --gold-light now hold red / sky.
 - Type: Playfair Display (display, italic for the accent words) + DM Sans (UI and body).
-- Hero: dark navy like the Orakser website, with gold grid lines and a white form card.
+- Hero: dark navy like the Orakser website, with sky grid lines and a white form card.
+- Page order: Hero, Trust strip (white bar overlapping the hero, red numbers, cities),
+  Risk (2-3 lines), Trademark services (6 cards), Process (5 steps with time estimates,
+  line draws on scroll), Why Orakser (sticky left column with 01/04 counter + progress bar,
+  cards activate as they reach mid-screen, like the main site), Proof (3 YouTube shorts as
+  click-to-load facades, text reviews, client logo marquee), FAQ, Closer form, Footer.
 - Grid: 12 columns, max 1240px, side padding clamp(20px, 5vw, 64px). The old page had no side
   padding, so content touched the screen edge; every section now sits in `.wrap`.
-- Shape: 2px radius on inputs and cards, full pill only on the chat launcher.
+- Shape: 14 to 16px radius on cards, 8px on red buttons, 2px on inputs, pill on chips and the chat launcher.
 - Motion: one ease `cubic-bezier(.2,.7,.1,1)`. Reveals settle 14px upward. The seal stamps
   (scale 1.4 to 1, rotate -12deg to 0). The circular seal text turns slowly at rest (idle state).
   All of it is off under `prefers-reduced-motion`.

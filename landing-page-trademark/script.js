@@ -165,25 +165,48 @@
     });
   });
 
-  /* ---------- Tabs ---------- */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  function selectTab(tab) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      var p = document.getElementById(t.getAttribute('aria-controls'));
-      p.hidden = !on;
-      p.classList.toggle('is-in', on);
-    });
+  /* ---------- Process: draw the timeline line when it enters ---------- */
+  var timeline = document.querySelector('.timeline');
+  if (timeline) {
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      var tio = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { timeline.classList.add('is-in'); tio.disconnect(); }
+      }, { threshold: 0.3 });
+      tio.observe(timeline);
+    } else { timeline.classList.add('is-in'); }
   }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { selectTab(t); });
-    t.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!d) return;
-      var n = tabs[(i + d + tabs.length) % tabs.length];
-      selectTab(n); n.focus();
+
+  /* ---------- Why Orakser: scroll-activated cards + counter ---------- */
+  var whyCards = Array.prototype.slice.call(document.querySelectorAll('.why-card'));
+  var whyNow = document.getElementById('why-now');
+  var whyBar = document.getElementById('why-bar');
+  function setWhy(i) {
+    whyCards.forEach(function (c, k) { c.classList.toggle('is-active', k === i); });
+    if (whyNow) whyNow.textContent = ('0' + (i + 1)).slice(-2);
+    if (whyBar) whyBar.style.transform = 'scaleX(' + (i + 1) / whyCards.length + ')';
+  }
+  if (whyCards.length && 'IntersectionObserver' in window) {
+    var wio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) setWhy(whyCards.indexOf(e.target));
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    whyCards.forEach(function (c) { wio.observe(c); });
+  }
+
+  /* ---------- Proof: YouTube shorts load only on click ---------- */
+  document.querySelectorAll('.video[data-yt]').forEach(function (v) {
+    var thumb = v.querySelector('img');
+    if (thumb) thumb.addEventListener('error', function () { thumb.style.visibility = 'hidden'; });
+    v.addEventListener('click', function () {
+      if (v.classList.contains('is-playing')) return;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+      f.title = 'Orakser client testimonial';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullScreen = true;
+      v.appendChild(f);
+      v.classList.add('is-playing');
     });
   });
 
