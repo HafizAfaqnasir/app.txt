@@ -14,7 +14,7 @@ Signature:   Live register entry in the hero. What the visitor types in the slim
              in large serif on a register card, and a gold ® seal stamps on it.
 Emotion:     Calm authority: this firm files, it does not sell.
 Motion verb: Stamp like a seal, settle like paper.
-Screenshot:  The visitor's own brand name on the register card with the red seal.
+Screenshot:  The visitor's own brand name on the register card with the gold seal.
 ```
 
 ## System
