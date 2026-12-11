@@ -1,0 +1,7 @@
+renders/
+blender/logs/
+*.blend1
+__pycache__/
+exports/
+blender/scenes/*.blend
+audio/**/*.wav

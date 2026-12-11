@@ -1,0 +1,8 @@
+#done sc01_opening 300
+sc02_drap 360
+sc03_products 480
+sc04_lanes 720
+sc05_devices 480
+sc06_desk 540
+sc06b_ip 150
+sc07_reveal 360
