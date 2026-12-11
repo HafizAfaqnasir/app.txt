@@ -8,7 +8,8 @@ SHOTS = [  # (id, scene, start_s, end_s, blender_scene, complexity 1-3)
  ("S04-A",4,38.0,42.0,"sc04_lanes",2),("S04-B..I",4,42.0,60.0,"sc04_lanes",3),("S04-J",4,60.0,62.0,"sc04_lanes",2),
  ("S05-A",5,62.0,66.0,"sc05_devices",3),("S05-B",5,66.0,70.5,"sc05_devices",2),("S05-C",5,70.5,78.0,"sc05_devices",2),
  ("S06-A",6,78.0,82.0,"sc06_desk",3),("S06-B",6,82.0,86.0,"sc06_desk",2),("S06-C",6,86.0,90.5,"sc06_desk",2),("S06-D",6,90.5,96.0,"sc06_desk",3),
- ("S07-A",7,96.0,103.0,"sc07_reveal",3),("S07-B",7,103.0,108.0,"sc07_reveal",2),("S07-C",7,108.0,115.0,"sc07_reveal",1),
+ ("S06B-A",6,96.0,101.0,"sc06b_ip",2),
+ ("S07-A",7,101.0,108.0,"sc07_reveal",3),("S07-B",7,108.0,113.0,"sc07_reveal",2),("S07-C",7,113.0,120.0,"sc07_reveal",1),
 ]
 SEC_PER_FRAME_1080 = {1: 12, 2: 22, 3: 40}  # EEVEE on Mesa software GL, 4-core CPU (estimate from 6.5 s baseline)
 

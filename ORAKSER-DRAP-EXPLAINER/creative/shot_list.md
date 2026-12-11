@@ -26,8 +26,9 @@ Cx = complexity (1 simple, 2 medium, 3 heavy: glass, particles, many objects). S
 | S06-B | 06 | 82.0 | 86.0 | 120 | 2461–2580 | `sc06_desk` | 2 | 0.7 h |
 | S06-C | 06 | 86.0 | 90.5 | 135 | 2581–2715 | `sc06_desk` | 2 | 0.8 h |
 | S06-D | 06 | 90.5 | 96.0 | 165 | 2716–2880 | `sc06_desk` | 3 | 1.8 h |
-| S07-A | 07 | 96.0 | 103.0 | 210 | 2881–3090 | `sc07_reveal` | 3 | 2.3 h |
-| S07-B | 07 | 103.0 | 108.0 | 150 | 3091–3240 | `sc07_reveal` | 2 | 0.9 h |
-| S07-C | 07 | 108.0 | 115.0 | 210 | 3241–3450 | `sc07_reveal` | 1 | 0.7 h |
+| S06B-A | 06 | 96.0 | 101.0 | 150 | 2881–3030 | `sc06b_ip` | 2 | 0.9 h |
+| S07-A | 07 | 101.0 | 108.0 | 210 | 3031–3240 | `sc07_reveal` | 3 | 2.3 h |
+| S07-B | 07 | 108.0 | 113.0 | 150 | 3241–3390 | `sc07_reveal` | 2 | 0.9 h |
+| S07-C | 07 | 113.0 | 120.0 | 210 | 3391–3600 | `sc07_reveal` | 1 | 0.7 h |
 
-**Total:** 3450 frames (115.0 s). Estimated EEVEE 1080p render on this machine: **28 h** (excluding previews and re-renders).
+**Total:** 3600 frames (120.0 s). Estimated EEVEE 1080p render on this machine: **29 h** (excluding previews and re-renders).

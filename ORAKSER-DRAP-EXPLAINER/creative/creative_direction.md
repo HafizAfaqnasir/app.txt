@@ -3,7 +3,7 @@
 ## 1. Diagnosis
 
 ```
-DELIVERABLE  ~115 s 16:9 brand-service film + 1080p, 9:16, 1:1 cut-downs
+DELIVERABLE  ~120 s 16:9 brand-service film + 1080p, 9:16, 1:1 cut-downs
 AUDIENCE     Pakistani pharma / device / herbal manufacturers and importers, regulatory and QA heads, founders
 OBJECTIVE    "These people know the terrain, and they are careful." → contact Orakser
 CORE PROBLEM Regulation is invisible paperwork. Most consultancy videos fill that gap with
@@ -65,7 +65,8 @@ removed     no lens flares, no chromatic aberration, no bloom except on the line
 | 04 | 38–62 | Regulatory Services | splits into **parallel lanes**, one per service, never merging |
 | 05 | 62–78 | Medical Device Journey | branches A / B·C·D, each on its own Local / Import track over a licence platform |
 | 06 | 78–96 | Orakser Workflow | becomes a calm 4-step path across a consultant's desk |
-| 07 | 96–115 | Brand Reveal | gathers all routes and draws the red "O" → logo, contact card |
+| 06B | 96–101 | Protecting the Product (IP) | traces the brand name, the design outline, then draws a patent-style drawing of the capsule |
+| 07 | 101–120 | Brand Reveal | gathers all routes and draws the red "O" → logo, contact card |
 
 ## 8. Deliberately excluded
 Holographic UI panels (the brief warns against them; Scene 04's glass is *physical frosted glass tiles*, not floating HUDs) · globes · DNA helixes · stock factory footage · handshake/people renders (CG humans would read as AI slop) · approval stamps · "guaranteed" language.

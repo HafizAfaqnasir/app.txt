@@ -12,6 +12,7 @@ Date: 11 Dec 2026 · Stage: **awaiting creative approval** · Nothing has been r
 | 04 Lanes | `sc04_lanes.blend` | Array of 8 lanes, frosted-glass tiles (rough transmission), emblem objects; titles **composited later**, not modelled | Frosted glass is noisy in software GL; fallback is a pre-blurred "glass" card composite |
 | 05 Devices | `sc05_devices.blend` | 4 pedestals + licence slab + 2 track curves; class plates as extruded text (Latin only) | Top-down legibility of track diagram at 9:16 crop |
 | 06 Desk | `sc06_desk.blend` | Desk set with walnut/Corian PBR (procedural textures), folder, pen, papers (cloth-free, rigid animation) | Wood realism without image textures; may use CC0 Poly Haven textures (licence-clean) |
+| 06B IP | `sc06b_ip.blend` | Reuses capsule and bottle; line traces label; capsule → white patent-style line drawing (Freestyle lines or curve outlines) | Freestyle line rendering in EEVEE on CPU; fallback: modelled curve outlines |
 | 07 Reveal | `sc07_reveal.blend` | Linked hero assets on an arc; line morphs into ellipse → red O; logo PNG/SVG as alpha plane for the hand-off, final lockup composited | Logo resolution: needs vector from client for a crisp finish |
 
 **Typography (English + Urdu) is not rendered in Blender.** Blender 4.0 cannot shape Nastaliq script (no complex-text shaping), so Urdu would render broken. All titles and captions are built as HTML/CSS (Chrome does correct Urdu shaping), rendered to transparent PNG sequences with Playwright, and composited in FFmpeg. This also keeps text razor-sharp and editable.
@@ -70,7 +71,7 @@ Proposed plan: build the animatic with an MMS scratch VO (timing only), lock the
 |---|---|---|---|
 | Style frames (7 stills, one per scene) | 1080p | 7 | ~1 h incl. iterations |
 | Animatic / preview pass | 960×540, low samples | 3,450 | ~5–7 h |
-| **Final, EEVEE** | **1920×1080** | 3,450 | **≈ 28 h** (estimate from `shot_table.py`; heavy glass scenes dominate) |
+| **Final, EEVEE** | **1920×1080** | 3,600 | **≈ 29 h** (estimate from `shot_table.py`; heavy glass scenes dominate) |
 | Re-framed 9:16 / 1:1 key shots | 1080×1920 / 1080×1080 | ~1,500 | ~10–12 h |
 | Final 4K, EEVEE | 3840×2160 | 3,450 | ≈ 110 h: **not practical here** |
 | Final 4K, Cycles CPU | 3840×2160 | 3,450 | several hundred hours: **not feasible** |
@@ -82,10 +83,11 @@ Container note: this cloud session is temporary. Long renders run in chunks per 
 ## H. Information requiring client confirmation
 
 **Blocking (needed before script lock):**
-1. ✅/❌ for each of the 8 service categories. Which does Orakser actually offer? (Scene 04 shows only confirmed lanes.)
+1. ✅ **Confirmed:** all 8 DRAP service categories, plus intellectual property (new Scene 06B, 5 s; film now 2:00).
 2. Regulatory review of `research/drap_service_audit.md` §2–§4, especially *Class A → Enlistment, B/C/D → Registration*, and how biologicals should be described.
 3. Pronunciation and spelling of ORAKSER in Urdu (draft: اوراکسر).
-4. Official contact details for the end card (phone/WhatsApp, email, city).
+4. ✅ **Confirmed:** 0300 0091881 (Call/WhatsApp, free consultation) · info@orakser.com · 33/C2, Sunset Commercial Street-1, DHA Phase-2, Karachi · Instagram/Facebook/LinkedIn/X icons.
+4b. IP services named on screen: Trademark · Design · Patent. OK?
 
 **Needed before final render:**
 5. Vector logo (SVG/AI/EPS) and a reversed version for dark backgrounds.

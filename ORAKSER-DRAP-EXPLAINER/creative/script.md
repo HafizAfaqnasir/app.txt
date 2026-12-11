@@ -4,6 +4,7 @@ Narrator: calm, confident male voice, educated Pakistani Urdu, measured pace (�
 Regulatory terms stay in English, as industry professionals say them (Registration, Enlistment, Establishment Licence, Class A–D).
 Each line has: **Urdu (VO)** · *Roman Urdu (for the voice artist)* · English meaning (for client and legal review).
 
+> ✅ Client confirmed (11 Dec): Orakser offers all DRAP services listed, plus intellectual property services.
 > ⚠️ Client to confirm: pronunciation of "ORAKSER" (draft اوراکسر / *o-RAAK-ser*) and every regulatory statement (see `research/drap_service_audit.md`).
 
 ---
@@ -96,7 +97,21 @@ On-screen: 01 CONSULTATION · مشاورت ― 02 DOCUMENTATION · دستاوی�
 
 ---
 
-### SCENE 07 · Brand Reveal · 01:36–01:55
+### SCENE 06B · Protecting the Product (Intellectual Property) · 01:36–01:41
+**VO:**
+> اور آپ کی پروڈکٹ کے نام، ڈیزائن اور ایجاد کے تحفّظ کے لیے —
+> ٹریڈ مارک، ڈیزائن اور پیٹنٹ — انٹلیکچوئل پراپرٹی خدمات بھی۔
+
+*Aur aap ki product ke naam, design aur ijaad ke tahaffuz ke liye — trademark, design aur patent — intellectual property khidmaat bhi.*
+
+English: And to protect your product's name, design and invention: trademark, design and patent intellectual property services too.
+
+On-screen: TRADEMARK · DESIGN · PATENT → INTELLECTUAL PROPERTY · انٹلیکچوئل پراپرٹی
+(No ® or "registered" marks: nothing is shown as granted.)
+
+---
+
+### SCENE 07 · Brand Reveal · 01:41–02:00
 **VO:**
 > پاکستان میں کسی ریگولیٹڈ ہیلتھ کیئر پروڈکٹ کو تیار، درآمد یا لانچ کرنے کا ارادہ ہے؟
 > پیشہ ورانہ ریگولیٹری مشاورت کے لیے، اوراکسر سے رابطہ کیجیے۔
@@ -107,7 +122,14 @@ On-screen: 01 CONSULTATION · مشاورت ― 02 DOCUMENTATION · دستاوی�
 
 English: Planning to manufacture, import or launch a regulated healthcare product in Pakistan? Contact Orakser for professional regulatory consultancy. Let's navigate the regulatory journey together.
 
-On-screen: [ORAKSER logo] · DRAP REGULATORY CONSULTANCY · Professional Guidance. Regulatory Assistance. · پیشہ ورانہ رہنمائی۔ ریگولیٹری معاونت۔ · orakser.com · [phone / email: CLIENT TO SUPPLY]
+On-screen: [ORAKSER logo] · DRAP REGULATORY & INTELLECTUAL PROPERTY CONSULTANCY · Professional Guidance. Regulatory Assistance. · پیشہ ورانہ رہنمائی۔ ریگولیٹری معاونت۔
+
+End card (confirmed by client, 11 Dec 2026):
+- **Call / WhatsApp Now For Free Consultation** · کال / واٹس ایپ کیجیے، مفت مشاورت · **0300 0091881**
+- ✉ icon · info@orakser.com
+- Instagram · Facebook · LinkedIn · X (icons only, no handles)
+- 📍 icon · 33/C2, Sunset Commercial Street-1, DHA Phase-2, Karachi, Pakistan
+- orakser.com
 
 Small legal line (end card, 2 s): *Orakser is an independent consultancy and is not affiliated with DRAP. Regulatory outcomes are decided by the competent authority.* / *اوراکسر ایک آزاد مشاورتی ادارہ ہے اور ڈریپ سے وابستہ نہیں۔*
 
@@ -122,6 +144,7 @@ Small legal line (end card, 2 s): *Orakser is an independent consultancy and is 
 | 04 | 24 s | 33 | 13.8 s + pauses between lanes | ✓ (pauses let lanes read) |
 | 05 | 16 s | 34 | 14.2 s | ✓ |
 | 06 | 18 s | 36 | 15.0 s | ✓ |
+| 06B | 5 s | 17 | 7.1 s | tight; read briskly or let it run 2 s into S07 music bed |
 | 07 | 19 s | 30 | 12.5 s + 3 s sonic logo | ✓ |
 
-Total ≈ 1:55 (target 100–120 s ✓).
+Total ≈ 2:00 (target 100–120 s ✓, at the upper limit).

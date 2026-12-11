@@ -1,6 +1,6 @@
 # Storyboard: ORAKSER · DRAP Regulatory Consultancy (Urdu VO)
 
-30 fps · 16:9 master · 24 shots · ≈ 115 s. Frame numbers are in `shot_list.md`.
+30 fps · 16:9 master · 25 shots · ≈ 120 s. Frame numbers are in `shot_list.md`.
 Notation: **CAM** angle/lens · **MOVE** camera move · **OBJ** main object · **ENV** environment · **LGT** lighting · **ANIM** animation · **TXT** on-screen text · **VO** voice-over · **SFX** sound · **TR** transition out.
 "The line" = the single cyan emissive guide line (#25A9E0) that runs through the film.
 
@@ -158,19 +158,39 @@ Setting: a calm, premium **consultant's desk**: walnut and white Corian top, a c
 - TXT: 04 FOLLOW-UP · فالو اَپ · VO: «اور طے شدہ دائرہ کار میں، فالو اَپ تک آپ کے ساتھ رہتے ہیں۔»
 - SFX: calendar page, path-complete resolve tone · TR: window light dims to navy; the line lifts off the desk → S07
 
-## SCENE 07 · FINAL BRAND REVEAL (1:36–1:55)
+## SCENE 06B · PROTECTING THE PRODUCT · INTELLECTUAL PROPERTY (1:36–1:41)
 
-**S07-A · 1:36–1:43**
+**S06B-A · 1:36–1:41 (5 s)**
+- CAM: 100 mm macro, then a slow pull to 50 mm · MOVE: dolly-out
+- OBJ: the hero capsule and amber bottle from S01/S03 on a navy plinth
+- ANIM, three beats (≈1.6 s each), drawn by the cyan line:
+  1. **TRADEMARK:** the line traces the generic brand name on the bottle label (an invented name, no ® / ™ symbol)
+  2. **DESIGN:** a fine white outline lifts off the bottle's silhouette, like a design registration drawing
+  3. **PATENT:** the capsule turns into a clean white **technical line drawing** (patent-drawing style: exploded halves, numbered leader lines 1–4)
+- LGT: as S07 (navy, soft top key); the drawing lines are emissive white at low strength
+- TXT: TRADEMARK · DESIGN · PATENT → INTELLECTUAL PROPERTY · انٹلیکچوئل پراپرٹی
+- VO: «اور آپ کی پروڈکٹ کے نام، ڈیزائن اور ایجاد کے تحفّظ کے لیے — ٹریڈ مارک، ڈیزائن اور پیٹنٹ — انٹلیکچوئل پراپرٹی خدمات بھی۔»
+- SFX: three fine pen-on-paper strokes, a soft drafting-paper rustle · TR: the drawing lines recede and join the gathering of S07
+
+## SCENE 07 · FINAL BRAND REVEAL (1:41–2:00)
+
+**S07-A · 1:41–1:48**
 - CAM: 50 mm → 35 mm · MOVE: slow pull back, slight crane up
 - ENV: back to the navy void with soft haze shaft from above
 - ANIM: hero products from every scene (capsule, bottle, vial, oximeter, herbal bottle, facility miniature) float slowly onto a **gentle arc** composition at different depths; each product's own route-line joins the main line
 - VO: «پاکستان میں کسی ریگولیٹڈ ہیلتھ کیئر پروڈکٹ کو تیار، درآمد یا لانچ کرنے کا ارادہ ہے؟» · SFX: music builds (strings + piano), soft airy passes as objects settle
 
-**S07-B · 1:43–1:48**
+**S07-B · 1:48–1:53**
 - ANIM: all lines gather into one, which draws a tilted ellipse that **fills with Orakser red (#EC1C24)**, becoming the logo's "O"; the products recede into soft focus. The cyan "RAKSER" wordmark fades in from the supplied logo artwork (exact lockup)
 - TXT: logo · DRAP REGULATORY CONSULTANCY
 - VO: «پیشہ ورانہ ریگولیٹری مشاورت کے لیے، اوراکسر سے رابطہ کیجیے۔» · SFX: the line's tone resolves → **sonic logo** (3 notes: sine + soft piano + low felt impact)
 
-**S07-C · 1:48–1:55 · End card (hold)**
-- Logo on a light ivory panel or reversed version (see brand audit) · Professional Guidance. Regulatory Assistance. / پیشہ ورانہ رہنمائی۔ ریگولیٹری معاونت۔ · **orakser.com** · phone / email (client to supply) · legal line (small, 2 s)
+**S07-C · 1:53–2:00 · End card (hold)**
+- Layout (16:9): logo top-left on an ivory panel; right column of contact rows, each with a thin line icon in cyan:
+  - **Call / WhatsApp Now For Free Consultation** · مفت مشاورت کے لیے کال / واٹس ایپ کیجیے · **0300 0091881** (phone + WhatsApp glyphs)
+  - ✉ info@orakser.com
+  - 📍 33/C2, Sunset Commercial Street-1, DHA Phase-2, Karachi, Pakistan
+  - Bottom row: Instagram · Facebook · LinkedIn · X glyphs only (monochrome white, per each platform's brand guidelines) · **orakser.com**
+- Line: Professional Guidance. Regulatory Assistance. / پیشہ ورانہ رہنمائی۔ ریگولیٹری معاونت۔ · legal line (small, 2 s)
+- 9:16 version: logo top, rows stacked, socials as a centred row
 - VO: «ریگولیٹری سفر — آئیے، مل کر طے کریں۔» (≈1:48.5) · SFX: final soft impact, music tail rings 2 s · TR: fade to navy, 12 f

@@ -1,6 +1,6 @@
 # Orakser Brand Audit
 
-Prepared: 11 Dec 2026 · Status: **LOGO VERIFIED · SERVICES AND CONTACT DETAILS NOT VERIFIED**
+Prepared: 11 Dec 2026 · Status: **LOGO VERIFIED · SERVICES AND CONTACT DETAILS CONFIRMED BY CLIENT (11 Dec 2026)**
 
 ## 1. Website access
 - https://orakser.com/ could **not be read**. This environment's network policy blocks the host, and the fetch service could not resolve it.
@@ -38,9 +38,18 @@ File: `assets/logo/orakser_logo_original.png` (2000×2000 PNG, transparent backg
 - Urdu captions and titles: **Noto Nastaliq Urdu** (SIL OFL), with **Noto Naskh Arabic** as fallback for small UI text.
 - The logo's italic serif is used **only** inside the logo artwork. Never set as live text.
 
-## 5. Information the client must supply or confirm
-1. **Exact list of DRAP services Orakser offers.** The brief's 8 categories are a hypothesis until confirmed.
-2. Official phone / WhatsApp, email, office city/address, social handles for the end card.
+## 4b. Confirmed by the client (11 Dec 2026)
+- **Services:** all DRAP regulatory services listed in the brief (the 8 categories), **plus intellectual property services**.
+- A public company listing (Mustakbil, "Orak Services, Karachi") describes ORAKSER as an IP firm for patents, designs and trademark prosecution, licensing and consultation, clearance/validity searches and opinions, and litigation support. Source: https://www.mustakbil.com/companies/company/76952
+- **Call / WhatsApp (free consultation):** 0300 0091881
+- **Email:** info@orakser.com
+- **Address:** 33/C2, Sunset Commercial Street-1, DHA Phase-2, Karachi, Pakistan
+- **Social:** Instagram, Facebook, LinkedIn, X, shown as icons only (no handles on screen)
+- Website: orakser.com (still unreadable from this environment)
+
+## 5. Information the client must supply or confirm (remaining)
+1. ~~Service list~~ ✅ confirmed. ~~Contact details~~ ✅ confirmed.
+2. Which IP services to name on screen (draft: Trademark · Design · Patent).
 3. Correct Urdu spelling and pronunciation of "ORAKSER" (draft: اوراکسر, "o-RAAK-ser").
 4. Any official tagline or positioning line already in use.
 5. Vector logo and a reversed version for dark backgrounds.
