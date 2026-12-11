@@ -1,591 +1,338 @@
+/* Orakser trademark landing page */
 (function () {
   'use strict';
 
-  var WHATSAPP_NUMBER = '923000091881';
-  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WA_NUMBER = '923000091881';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
 
-  /* ========================================================================
-     1. READING SCROLL PROGRESS BAR
-     ======================================================================== */
-  var progressBar = document.getElementById('scroll-progress');
-  function updateScrollProgress() {
-    if (!progressBar) return;
-    var scrollTop = window.scrollY || document.documentElement.scrollTop;
-    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-    progressBar.style.width = pct + '%';
+  function waLink(text) {
+    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
   }
-  window.addEventListener('scroll', updateScrollProgress, { passive: true });
-  updateScrollProgress();
+  function validPhone(v) {
+    var d = String(v).replace(/[^\d+]/g, '');
+    return /^(\+?92|0)?3\d{9}$/.test(d);
+  }
+  function clean(v) { return String(v || '').trim().replace(/\s+/g, ' '); }
 
-  /* ========================================================================
-     2. SPLIT-FLAP COUNTDOWN TIMER (Persistent 01h 12m 36s Priority Window)
-     ======================================================================== */
-  (function initFlipClock() {
-    var STORAGE_KEY = 'orakser_priority_window_end';
-    var DEFAULT_MS = ((1 * 3600) + (12 * 60) + 36) * 1000;
-    var h1 = document.getElementById('fc-h1');
-    var h2 = document.getElementById('fc-h2');
-    var m1 = document.getElementById('fc-m1');
-    var m2 = document.getElementById('fc-m2');
-    var s1 = document.getElementById('fc-s1');
-    var s2 = document.getElementById('fc-s2');
-    if (!h1 || !s2) return;
+  /* ---------- Header: border on scroll, hide on scroll down ---------- */
+  var header = document.getElementById('site-header');
+  var lastY = 0, ticking = false;
+  function onScroll() {
+    var y = window.scrollY;
+    header.classList.toggle('is-scrolled', y > 8);
+    header.classList.toggle('is-hidden', y > 400 && y > lastY + 4);
+    if (y < lastY - 4 || y < 400) header.classList.remove('is-hidden');
+    var chatEl = document.getElementById('chat');
+    if (chatEl) chatEl.classList.toggle('is-compact', y > 300);
+    lastY = y;
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
 
-    var endTime;
-    try {
-      var saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
-      if (!saved || saved <= Date.now()) {
-        endTime = Date.now() + DEFAULT_MS;
-        localStorage.setItem(STORAGE_KEY, String(endTime));
-      } else {
-        endTime = saved;
-      }
-    } catch (err) {
-      endTime = Date.now() + DEFAULT_MS;
-    }
-
-    function setDigit(el, nextChar) {
-      if (el.textContent !== nextChar) {
-        el.textContent = nextChar;
-        if (!prefersReducedMotion) {
-          el.classList.remove('is-flipping');
-          void el.offsetWidth; // trigger CSS reflow for split-flap beat
-          el.classList.add('is-flipping');
-        }
-      }
-    }
-
-    function tick() {
-      var diff = endTime - Date.now();
-      if (diff <= 0) {
-        endTime = Date.now() + DEFAULT_MS;
-        try { localStorage.setItem(STORAGE_KEY, String(endTime)); } catch (e) {}
-        diff = DEFAULT_MS;
-      }
-      var totalSec = Math.floor(diff / 1000);
-      var hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-      var mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-      var secs = String(totalSec % 60).padStart(2, '0');
-
-      setDigit(h1, hrs[0]);
-      setDigit(h2, hrs[1]);
-      setDigit(m1, mins[0]);
-      setDigit(m2, mins[1]);
-      setDigit(s1, secs[0]);
-      setDigit(s2, secs[1]);
-    }
-
-    tick();
-    setInterval(tick, 1000);
-  })();
-
-  /* ========================================================================
-     3. GSAP 3 + SCROLLTRIGGER AWARD-GRADE CHOREOGRAPHY
-     ======================================================================== */
-  if (typeof window.gsap !== 'undefined' && !prefersReducedMotion) {
-    var gsap = window.gsap;
-    if (typeof window.ScrollTrigger !== 'undefined') {
-      gsap.registerPlugin(window.ScrollTrigger);
-    }
-
-    // Hero Stagger Entrance
-    var heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    heroTl
-      .from('.js-hero-stagger', {
-        y: 26,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.08,
-        clearProps: 'transform,opacity'
-      })
-      .from('.js-hero-card', {
-        y: 34,
-        scale: 0.98,
-        opacity: 0,
-        duration: 0.8,
-        clearProps: 'transform,opacity'
-      }, '-=0.55');
-
-    // Subtle ScrollTrigger Parallax on ™ and ® Hero Watermarks
-    if (typeof window.ScrollTrigger !== 'undefined') {
-      gsap.utils.toArray('.js-parallax').forEach(function (el) {
-        var speed = parseFloat(el.getAttribute('data-speed')) || 30;
-        gsap.to(el, {
-          y: speed,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.hero',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true
-          }
-        });
+  /* ---------- Reveals ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
       });
-
-      // Single-element scroll reveals
-      gsap.utils.toArray('.js-reveal').forEach(function (el) {
-        gsap.from(el, {
-          y: 30,
-          opacity: 0,
-          duration: 0.75,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 86%',
-            once: true
-          }
-        });
-      });
-
-      // Staggered card grids
-      gsap.utils.toArray('.js-stagger-group').forEach(function (group) {
-        var items = group.querySelectorAll('.js-stagger-item');
-        if (!items.length) return;
-        gsap.from(items, {
-          y: 32,
-          opacity: 0,
-          duration: 0.68,
-          stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: group,
-            start: 'top 85%',
-            once: true
-          }
-        });
-      });
-    }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    revealEls.forEach(function (el, i) {
+      el.style.transitionDelay = (el.closest('.hero') ? i * 60 : 0) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* ========================================================================
-     4. GSAP / FALLBACK ANIMATED NUMBER COUNTERS
-     ======================================================================== */
-  var counterEls = document.querySelectorAll('.counter-num[data-count]');
-
+  /* ---------- Counters ---------- */
+  var counters = document.querySelectorAll('[data-count]');
   function runCounter(el) {
-    var target = parseInt(el.getAttribute('data-count'), 10);
-    var suffix = el.getAttribute('data-suffix') || '';
-    if (isNaN(target) || prefersReducedMotion) {
-      el.textContent = target.toLocaleString() + suffix;
-      return;
-    }
-
-    if (typeof window.gsap !== 'undefined') {
-      var obj = { val: 0 };
-      window.gsap.to(obj, {
-        val: target,
-        duration: 1.4,
-        ease: 'power2.out',
-        onUpdate: function () {
-          el.textContent = Math.round(obj.val).toLocaleString() + suffix;
-        }
-      });
-      return;
-    }
-
-    var start = null;
-    function step(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / 1300, 1);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(eased * target).toLocaleString() + suffix;
+    var end = +el.dataset.count, plain = el.dataset.plain, suffix = el.dataset.suffix || '';
+    var start = plain ? end - 15 : 0, t0 = null, dur = 1400;
+    function fmt(n) { return plain ? String(n) : n.toLocaleString('en-US'); }
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(start + (end - start) * e)) + suffix;
       if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
   }
-
-  if ('IntersectionObserver' in window && counterEls.length) {
-    var counterObs = new IntersectionObserver(function (entries, observer) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          runCounter(entry.target);
-          observer.unobserve(entry.target);
-        }
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { runCounter(e.target); cio.unobserve(e.target); }
       });
-    }, { threshold: 0.35 });
-
-    counterEls.forEach(function (el) {
-      counterObs.observe(el);
-    });
+    }, { threshold: 0.6 });
+    counters.forEach(function (c) { cio.observe(c); });
   }
 
-  /* ========================================================================
-     5. HERO 2-STEP QUALIFICATION FORM + WHATSAPP HANDOFF
-     ======================================================================== */
-  var state = {
-    assetType: 'Brand Name',
-    scope: 'Single Class',
-    searchedBefore: 'No, Check For Me',
-    contactMethod: 'WhatsApp'
-  };
+  /* ---------- Signature: live register entry ---------- */
+  var regName = document.getElementById('reg-name');
+  var regApplicant = document.getElementById('reg-applicant');
+  var regStatus = document.getElementById('reg-status');
+  var seal = document.getElementById('seal');
+  var fBrand = document.getElementById('f-brand');
+  var fName = document.getElementById('f-name');
+  var stampTimer;
 
-  var form = document.getElementById('trademark-form');
-  var step1Panel = document.getElementById('step-1-panel');
-  var step2Panel = document.getElementById('step-2-panel');
-  var successPanel = document.getElementById('form-success-panel');
-  var stepIndicator = document.getElementById('step-indicator');
-  var progressFill = document.getElementById('progress-fill');
-
-  var brandInput = document.getElementById('brand-name');
-  var nameInput = document.getElementById('client-name');
-  var phoneInput = document.getElementById('client-phone');
-  var emailInput = document.getElementById('client-email');
-
-  var step1Error = document.getElementById('step-1-error');
-  var step2Error = document.getElementById('step-2-error');
-
-  var nextStepBtn = document.getElementById('next-step-btn');
-  var prevStepBtn = document.getElementById('prev-step-btn');
-  var directWaBtn = document.getElementById('direct-wa-btn');
-  var successWaLink = document.getElementById('success-wa-link');
-  var successSummary = document.getElementById('success-summary');
-
-  function setPressedChoice(group, value) {
-    state[group] = value;
-    document.querySelectorAll('.choice-btn[data-group="' + group + '"]').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-value') === value ? 'true' : 'false');
+  function stamp() {
+    seal.classList.remove('is-stamped');
+    void seal.offsetWidth;
+    seal.classList.add('is-stamped');
+  }
+  function updateRegister() {
+    var b = clean(fBrand.value), n = clean(fName.value);
+    regName.textContent = b || regName.dataset.empty;
+    regName.classList.toggle('is-empty', !b);
+    regApplicant.textContent = n || 'Your name';
+    regStatus.textContent = b ? 'Ready for clearance search' : 'Awaiting clearance search';
+    regStatus.classList.toggle('is-ready', !!b);
+  }
+  regName.classList.add('is-empty');
+  if (fBrand && fName) {
+    fBrand.addEventListener('input', function () {
+      updateRegister();
+      clearTimeout(stampTimer);
+      if (clean(fBrand.value).length > 1) stampTimer = setTimeout(stamp, 650);
     });
+    fName.addEventListener('input', updateRegister);
   }
 
-  document.querySelectorAll('.choice-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var group = btn.getAttribute('data-group');
-      var value = btn.getAttribute('data-value');
-      if (group && value) {
-        setPressedChoice(group, value);
-      }
+  /* ---------- CTAs scroll to the nearest form ---------- */
+  document.querySelectorAll('.js-to-form').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var target = document.getElementById('check');
+      if (!target) return;
+      ev.preventDefault();
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      var plan = a.dataset.plan;
+      setTimeout(function () {
+        fBrand.focus({ preventScroll: true });
+        if (plan) target.dataset.plan = plan;
+      }, reduceMotion ? 0 : 500);
     });
   });
 
-  function animatePanelIn(panel) {
-    if (typeof window.gsap !== 'undefined' && !prefersReducedMotion && panel) {
-      window.gsap.fromTo(panel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' });
-    }
-  }
+  /* ---------- Lead forms ---------- */
+  document.querySelectorAll('.lead-form').forEach(function (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var err = form.querySelector('.form-error');
+      var brand = form.elements.brand, name = form.elements.name, phone = form.elements.phone;
+      [brand, name, phone].forEach(function (i) { i.removeAttribute('aria-invalid'); });
 
-  function goToStep(step) {
-    if (step === 1) {
-      step1Panel.hidden = false;
-      step2Panel.hidden = true;
-      successPanel.hidden = true;
-      stepIndicator.textContent = 'Step 1 of 2 · Brand Check';
-      progressFill.style.width = '50%';
-      animatePanelIn(step1Panel);
-      brandInput.focus();
-    } else if (step === 2) {
-      step1Panel.hidden = true;
-      step2Panel.hidden = false;
-      successPanel.hidden = true;
-      stepIndicator.textContent = 'Step 2 of 2 · Confidential Contact';
-      progressFill.style.width = '100%';
-      animatePanelIn(step2Panel);
-      nameInput.focus();
-    }
-  }
-
-  function validateStep1() {
-    if (!brandInput.value.trim()) {
-      step1Error.textContent = 'Please enter the brand or logo name you want us to check.';
-      brandInput.focus();
-      return false;
-    }
-    step1Error.textContent = '';
-    return true;
-  }
-
-  function validateStep2() {
-    if (!nameInput.value.trim()) {
-      step2Error.textContent = 'Please enter your full name.';
-      nameInput.focus();
-      return false;
-    }
-    if (!phoneInput.value.trim() || phoneInput.value.replace(/\D/g, '').length < 7) {
-      step2Error.textContent = 'Please enter a valid phone or WhatsApp number.';
-      phoneInput.focus();
-      return false;
-    }
-    step2Error.textContent = '';
-    return true;
-  }
-
-  function openWhatsAppMessage(lines, shouldOpenWindow) {
-    var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-    if (shouldOpenWindow) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-    return url;
-  }
-
-  function completeHeroForm(openWa) {
-    var brand = brandInput.value.trim();
-    var lines = [
-      'Hello Orakser IP Team, I need a Free Trademark Clearance Check:',
-      '- Brand / Logo Name: ' + brand,
-      '- Asset Type: ' + state.assetType,
-      '- Filing Scope: ' + state.scope,
-      '- Search Status: ' + state.searchedBefore,
-      '- Name: ' + nameInput.value.trim(),
-      '- Phone: ' + phoneInput.value.trim(),
-      '- Email: ' + (emailInput.value.trim() || 'Not provided'),
-      '- Preferred Contact: ' + state.contactMethod
-    ];
-    var waUrl = openWhatsAppMessage(lines, openWa);
-
-    step1Panel.hidden = true;
-    step2Panel.hidden = true;
-    successPanel.hidden = false;
-    stepIndicator.textContent = 'Completed · Free Check Queued';
-    progressFill.style.width = '100%';
-    successWaLink.href = waUrl;
-    successSummary.textContent =
-      'Thank you, ' + nameInput.value.trim() + '. Your free clearance check request for "' +
-      brand + '" (' + state.scope + ') is queued. Our team replies within 2 hours during office hours.';
-    animatePanelIn(successPanel);
-  }
-
-  if (nextStepBtn) {
-    nextStepBtn.addEventListener('click', function () {
-      if (validateStep1()) goToStep(2);
-    });
-  }
-  if (prevStepBtn) {
-    prevStepBtn.addEventListener('click', function () {
-      goToStep(1);
-    });
-  }
-  if (directWaBtn) {
-    directWaBtn.addEventListener('click', function () {
-      if (validateStep2()) completeHeroForm(true);
-    });
-  }
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!step1Panel.hidden) {
-        if (validateStep1()) goToStep(2);
+      var bad = null, msg = '';
+      if (!clean(brand.value)) { bad = brand; msg = 'Please enter your brand name.'; }
+      else if (!clean(name.value)) { bad = name; msg = 'Please enter your name.'; }
+      else if (!validPhone(phone.value)) { bad = phone; msg = 'Please enter a valid Pakistani mobile number, e.g. 0300 1234567.'; }
+      if (bad) {
+        bad.setAttribute('aria-invalid', 'true');
+        err.textContent = msg;
+        bad.focus();
         return;
       }
-      if (validateStep2()) {
-        completeHeroForm(state.contactMethod === 'WhatsApp');
-      }
-    });
-  }
+      err.textContent = '';
 
-  /* ========================================================================
-     6. SERVICE TABS WITH GSAP PANEL TRANSITION
-     ======================================================================== */
-  var tabButtons = document.querySelectorAll('.tab-btn[role="tab"]');
-  var tabPanels = document.querySelectorAll('.tab-panel[role="tabpanel"]');
+      var card = form.closest('.form-card');
+      var plan = card.dataset.plan;
+      var lines = [
+        'Hello Orakser, I would like a free trademark clearance check.',
+        'Brand: ' + clean(brand.value),
+        'Name: ' + clean(name.value),
+        'WhatsApp: ' + clean(phone.value)
+      ];
+      if (plan) lines.push('Interested in: ' + plan);
+      lines.push('Source: ' + form.dataset.source);
+      var link = waLink(lines.join('\n'));
 
-  tabButtons.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var targetId = tab.getAttribute('aria-controls');
-      tabButtons.forEach(function (btn) {
-        btn.setAttribute('aria-selected', btn === tab ? 'true' : 'false');
-      });
-      tabPanels.forEach(function (panel) {
-        var isTarget = panel.id === targetId;
-        panel.hidden = !isTarget;
-        if (isTarget) {
-          animatePanelIn(panel);
-        }
-      });
+      var done = card.querySelector('.form-done');
+      done.querySelector('.done-name').textContent = clean(name.value).split(' ')[0];
+      var db = done.querySelector('.done-brand');
+      if (db) db.textContent = clean(brand.value);
+      done.querySelector('.done-wa').href = link;
+      form.hidden = true;
+      done.hidden = false;
+      if (card.querySelector('h2')) card.querySelector('h2').hidden = true;
+      var note = card.querySelector('.form-note'); if (note) note.hidden = true;
+      var flag = card.querySelector(':scope > .form-flag'); if (flag) flag.hidden = true;
+      if (form.id === 'hero-form') stamp();
+      window.open(link, '_blank', 'noopener');
     });
   });
 
-  /* ========================================================================
-     7. FAQ ACCORDION
-     ======================================================================== */
-  var faqTriggers = document.querySelectorAll('.faq-trigger');
-  faqTriggers.forEach(function (trigger) {
-    trigger.addEventListener('click', function () {
-      var expanded = trigger.getAttribute('aria-expanded') === 'true';
-      var panelId = trigger.getAttribute('aria-controls');
-      var targetPanel = panelId ? document.getElementById(panelId) : null;
-
-      faqTriggers.forEach(function (other) {
-        other.setAttribute('aria-expanded', 'false');
-        var otherPanel = document.getElementById(other.getAttribute('aria-controls'));
-        if (otherPanel) otherPanel.hidden = true;
-      });
-
-      if (!expanded && targetPanel) {
-        trigger.setAttribute('aria-expanded', 'true');
-        targetPanel.hidden = false;
-        animatePanelIn(targetPanel);
-      }
+  /* ---------- Tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute('aria-controls'));
+      p.hidden = !on;
+      p.classList.toggle('is-in', on);
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      selectTab(n); n.focus();
     });
   });
 
-  /* ========================================================================
-     8. INTERACTIVE QUOTE MODAL
-     ======================================================================== */
-  var modal = document.getElementById('quote-modal');
-  var modalCloseBtn = document.getElementById('modal-close-btn');
-  var modalPackagePill = document.getElementById('modal-package-pill');
-  var modalForm = document.getElementById('modal-form');
-  var modalBrand = document.getElementById('modal-brand');
-  var modalName = document.getElementById('modal-name');
-  var modalPhone = document.getElementById('modal-phone');
-  var modalError = document.getElementById('modal-error');
-  var selectedPackage = 'Trademark Registration';
-  var lastFocusedEl = null;
-
-  function openModal(pkgName) {
-    selectedPackage = pkgName || 'Trademark Registration';
-    if (modalPackagePill) modalPackagePill.textContent = selectedPackage;
-    lastFocusedEl = document.activeElement;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    setTimeout(function () {
-      if (modalBrand) modalBrand.focus();
-    }, 80);
-  }
-
-  function closeModal() {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      lastFocusedEl.focus();
-    }
-  }
-
-  document.querySelectorAll('.js-open-modal').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      openModal(btn.getAttribute('data-package'));
+  /* ---------- FAQ: one open at a time ---------- */
+  var faqs = document.querySelectorAll('.faq-list details');
+  faqs.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) faqs.forEach(function (o) { if (o !== d) o.open = false; });
     });
   });
 
-  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
-  if (modal) {
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) closeModal();
-    });
-  }
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) {
-      closeModal();
-    }
-  });
-
-  if (modalForm) {
-    modalForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!modalBrand.value.trim()) {
-        modalError.textContent = 'Please enter your brand or logo name.';
-        modalBrand.focus();
-        return;
-      }
-      if (!modalName.value.trim()) {
-        modalError.textContent = 'Please enter your full name.';
-        modalName.focus();
-        return;
-      }
-      if (!modalPhone.value.trim() || modalPhone.value.replace(/\D/g, '').length < 7) {
-        modalError.textContent = 'Please enter a valid phone or WhatsApp number.';
-        modalPhone.focus();
-        return;
-      }
-      modalError.textContent = '';
-
-      openWhatsAppMessage([
-        'Hello Orakser IP Team, I am requesting a quote:',
-        '- Selected Scope: ' + selectedPackage,
-        '- Brand / Logo Name: ' + modalBrand.value.trim(),
-        '- Name: ' + modalName.value.trim(),
-        '- Phone: ' + modalPhone.value.trim()
-      ], true);
-      closeModal();
-    });
-  }
-
-  /* ========================================================================
-     9. BOTTOM CONSULTATION FORM
-     ======================================================================== */
-  var bottomForm = document.getElementById('bottom-form');
-  var bottomName = document.getElementById('bottom-name');
-  var bottomPhone = document.getElementById('bottom-phone');
-  var bottomBrand = document.getElementById('bottom-brand');
-  var bottomError = document.getElementById('bottom-error');
-
-  if (bottomForm) {
-    bottomForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!bottomName.value.trim()) {
-        bottomError.textContent = 'Please enter your full name.';
-        bottomName.focus();
-        return;
-      }
-      if (!bottomPhone.value.trim() || bottomPhone.value.replace(/\D/g, '').length < 7) {
-        bottomError.textContent = 'Please enter a valid phone or WhatsApp number.';
-        bottomPhone.focus();
-        return;
-      }
-      if (!bottomBrand.value.trim()) {
-        bottomError.textContent = 'Please tell us your brand name or trademark question.';
-        bottomBrand.focus();
-        return;
-      }
-      bottomError.textContent = '';
-
-      openWhatsAppMessage([
-        'Hello Orakser IP Team, Free Consultation Request:',
-        '- Name: ' + bottomName.value.trim(),
-        '- Phone: ' + bottomPhone.value.trim(),
-        '- Brand / Requirement: ' + bottomBrand.value.trim()
-      ], true);
-    });
-  }
-
-  /* ========================================================================
-     10. LIVE IP CONCIERGE CHAT WIDGET
-     ======================================================================== */
-  var chatLauncher = document.getElementById('chat-launcher-btn');
-  var chatDrawer = document.getElementById('chat-drawer');
-  var chatCloseBtn = document.getElementById('chat-close-btn');
+  /* ---------- Chatbot ---------- */
+  var panel = document.getElementById('chat-panel');
+  var launcher = document.getElementById('chat-launcher');
+  var closeBtn = document.getElementById('chat-close');
+  var log = document.getElementById('chat-log');
+  var chips = document.getElementById('chat-chips');
   var chatForm = document.getElementById('chat-form');
-  var chatInput = document.getElementById('chat-input');
+  var input = document.getElementById('chat-text');
+  var teaser = document.getElementById('chat-teaser');
+  var data = {}, step = 0, started = false;
 
-  function toggleChat(open) {
-    if (!chatDrawer || !chatLauncher) return;
-    chatDrawer.hidden = !open;
-    chatLauncher.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) {
-      animatePanelIn(chatDrawer);
-      if (chatInput) chatInput.focus();
-    }
+  var CATEGORIES = ['Food and restaurants', 'Clothing and fashion', 'Tech and software', 'Services', 'Other'];
+
+  var flow = [
+    { key: 'brand', ask: 'Assalam-o-Alaikum! I am the Orakser IP desk. Which brand name or logo would you like to protect?',
+      placeholder: 'Your brand name', check: function (v) { return v.length > 1 || 'Please type the brand name.'; } },
+    { key: 'category', ask: function () { return 'Good choice. What does "' + data.brand + '" sell or offer?'; },
+      chips: CATEGORIES, placeholder: 'Pick one or type it',
+      check: function (v) { return v.length > 1 || 'Please tell me the category.'; } },
+    { key: 'name', ask: 'Thank you. And your name, please?', placeholder: 'Full name', type: 'text',
+      check: function (v) { return v.length > 1 || 'Please type your name.'; } },
+    { key: 'phone', ask: function () { return 'Nice to meet you, ' + data.name.split(' ')[0] + '. What is your WhatsApp number? Your advocate will send the clearance result there.'; },
+      placeholder: '0300 1234567', type: 'tel',
+      check: function (v) { return validPhone(v) || 'That number does not look right. Please use a Pakistani mobile number, e.g. 0300 1234567.'; } }
+  ];
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
   }
-
-  if (chatLauncher) {
-    chatLauncher.addEventListener('click', function () {
-      toggleChat(chatDrawer.hidden);
+  function scrollLog() { log.scrollTop = log.scrollHeight; }
+  function say(text, cb) {
+    var t = el('div', 'typing'); t.setAttribute('aria-hidden', 'true');
+    t.appendChild(el('span')); t.appendChild(el('span')); t.appendChild(el('span'));
+    log.appendChild(t); scrollLog();
+    setTimeout(function () {
+      t.remove();
+      log.appendChild(el('div', 'msg msg-bot', text));
+      scrollLog();
+      if (cb) cb();
+    }, reduceMotion ? 0 : 650);
+  }
+  function me(text) { log.appendChild(el('div', 'msg msg-me', text)); scrollLog(); }
+  function setChips(list, handler) {
+    chips.innerHTML = '';
+    (list || []).forEach(function (c) {
+      var b = el('button', 'chip', c); b.type = 'button';
+      b.addEventListener('click', function () { (handler || answer)(c); });
+      chips.appendChild(b);
     });
   }
-  if (chatCloseBtn) {
-    chatCloseBtn.addEventListener('click', function () {
-      toggleChat(false);
+  function setInput(enabled, s) {
+    input.disabled = !enabled;
+    chatForm.querySelector('button').disabled = !enabled;
+    input.type = (s && s.type) || 'text';
+    input.inputMode = (s && s.type === 'tel') ? 'tel' : 'text';
+    input.placeholder = (s && s.placeholder) || 'Type your answer';
+    if (enabled && !('ontouchstart' in window)) input.focus();
+  }
+  function ask() {
+    var s = flow[step];
+    setInput(false);
+    say(typeof s.ask === 'function' ? s.ask() : s.ask, function () {
+      setChips(s.chips);
+      setInput(true, s);
+    });
+  }
+  function answer(raw) {
+    var v = clean(raw);
+    if (!v) return;
+    var s = flow[step];
+    me(v);
+    input.value = '';
+    setChips(null);
+    var ok = s.check(v);
+    if (ok !== true) { setInput(false); say(ok, function () { setChips(s.chips); setInput(true, s); }); return; }
+    data[s.key] = v;
+    step++;
+    if (step < flow.length) ask(); else finish();
+  }
+  function finish() {
+    setInput(false);
+    say('Thank you. Here is your request. Tap below to send it to your advocate on WhatsApp.', function () {
+      var text = [
+        'Hello Orakser, I would like a free trademark clearance check.',
+        'Brand: ' + data.brand,
+        'Category: ' + data.category,
+        'Name: ' + data.name,
+        'WhatsApp: ' + data.phone,
+        'Source: Website chat'
+      ].join('\n');
+      var card = el('div', 'msg msg-summary');
+      card.appendChild(el('strong', null, 'Clearance check request'));
+      var dl = el('dl');
+      [['Brand', data.brand], ['Category', data.category], ['Name', data.name], ['WhatsApp', data.phone]].forEach(function (r) {
+        dl.appendChild(el('dt', null, r[0])); dl.appendChild(el('dd', null, r[1]));
+      });
+      card.appendChild(dl);
+      var acts = el('div', 'msg-actions');
+      var wa = el('a', 'btn btn-wa btn-block');
+      wa.href = waLink(text); wa.target = '_blank'; wa.rel = 'noopener';
+      wa.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Send on WhatsApp</span>';
+      var call = el('a', 'btn btn-line btn-block');
+      call.href = 'tel:+923000091881';
+      call.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Or call 0300-0091881</span>';
+      acts.appendChild(wa); acts.appendChild(call);
+      card.appendChild(acts);
+      log.appendChild(card);
+      scrollLog();
+      setChips(['Start again'], function () { data = {}; step = 0; log.innerHTML = ''; setChips(null); ask(); });
     });
   }
 
-  document.querySelectorAll('.js-chat-chip').forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var msg = chip.getAttribute('data-msg');
-      if (msg) openWhatsAppMessage([msg], true);
-    });
+  function openChat() {
+    panel.hidden = false;
+    launcher.setAttribute('aria-expanded', 'true');
+    teaser.hidden = true;
+    try { sessionStorage.setItem('ork-teaser', '1'); } catch (e) {}
+    if (!started) { started = true; ask(); } else { setInput(!input.disabled, flow[Math.min(step, flow.length - 1)]); }
+  }
+  function closeChat() {
+    panel.hidden = true;
+    launcher.setAttribute('aria-expanded', 'false');
+    launcher.focus();
+  }
+  launcher.addEventListener('click', openChat);
+  closeBtn.addEventListener('click', closeChat);
+  document.querySelectorAll('.js-open-chat').forEach(function (b) { b.addEventListener('click', openChat); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) closeChat(); });
+  chatForm.addEventListener('submit', function (e) { e.preventDefault(); if (!input.disabled) answer(input.value); });
+
+  document.getElementById('chat-teaser-x').addEventListener('click', function () {
+    teaser.hidden = true;
+    try { sessionStorage.setItem('ork-teaser', '1'); } catch (e) {}
   });
-
-  if (chatForm) {
-    chatForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var txt = chatInput.value.trim();
-      if (!txt) return;
-      openWhatsAppMessage(['Hello Orakser IP Desk: ' + txt], true);
-      chatInput.value = '';
-    });
-  }
+  var seen = false;
+  try { seen = sessionStorage.getItem('ork-teaser'); } catch (e) {}
+  if (!seen) setTimeout(function () { if (panel.hidden) teaser.hidden = false; }, 7000);
 })();
