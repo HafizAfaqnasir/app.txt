@@ -214,11 +214,11 @@
     setRaceWa();
   });
   /* Race button goes straight to WhatsApp, with the brand name if typed */
-  var raceWa = document.querySelector('.js-race-wa');
+  var raceWa = document.querySelectorAll('.js-race-wa');
   function setRaceWa() {
-    if (!raceWa) return;
     var name = brandIn ? brandIn.value.trim().slice(0, 40) : '';
-    raceWa.href = waLink('Hello Orakser, I want to check if my brand name' + (name ? ' "' + name + '"' : '') + ' is free to register, before someone else files it.');
+    var href = waLink('Hello Orakser, I want to check if my brand name' + (name ? ' "' + name + '"' : '') + ' is free to register, before someone else files it.');
+    raceWa.forEach(function (a) { a.href = href; });
   }
   setRaceWa();
 
@@ -267,6 +267,54 @@
     }, { rootMargin: '-45% 0px -45% 0px' });
     steps.forEach(function (c) { pio.observe(c); });
   }
+
+  /* ---------- Brands: logos orbit clockwise; the one at the top is "now protecting" ---------- */
+  (function () {
+    var orbit = document.getElementById('orbit');
+    var items = Array.prototype.slice.call(document.querySelectorAll('#orbit-logos li'));
+    var nameEl = document.getElementById('orbit-name');
+    if (!orbit || !items.length) return;
+    var n = items.length, R = 40;            // radius in % of the box (ring r=240 of 600)
+    var base = -Math.PI / 2, speed = (2 * Math.PI) / 40; // one turn per 40s, clockwise
+    var running = false, paused = false, last = 0, active = -1, forced = -1;
+
+    function place() {
+      var best = 0, bestD = 9;
+      items.forEach(function (li, i) {
+        var a = base + i * 2 * Math.PI / n;
+        li.style.left = (50 + R * Math.cos(a)) + '%';
+        li.style.top = (50 + R * Math.sin(a)) + '%';
+        var d = Math.abs(Math.atan2(Math.sin(a + Math.PI / 2), Math.cos(a + Math.PI / 2)));
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      setActive(forced > -1 ? forced : best);
+    }
+    function setActive(i) {
+      if (i === active) return;
+      active = i;
+      items.forEach(function (li, k) { li.classList.toggle('is-active', k === i); });
+      nameEl.textContent = items[i].dataset.name;
+      nameEl.classList.remove('is-swap'); void nameEl.offsetWidth; nameEl.classList.add('is-swap');
+    }
+    function tick(t) {
+      if (!running) return;
+      if (last && !paused) base += speed * Math.min((t - last) / 1000, 0.05);
+      last = t; place();
+      requestAnimationFrame(tick);
+    }
+    items.forEach(function (li, i) {
+      li.addEventListener('mouseenter', function () { forced = i; paused = true; setActive(i); });
+      li.addEventListener('mouseleave', function () { forced = -1; paused = false; });
+      li.addEventListener('click', function () { forced = i; setActive(i); });
+    });
+    place();
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (en) {
+      var vis = en[0].isIntersecting;
+      if (vis && !running) { running = true; last = 0; requestAnimationFrame(tick); }
+      if (!vis) running = false;
+    }).observe(orbit);
+  })();
 
   /* ---------- Proof: YouTube shorts load only on click ---------- */
   document.querySelectorAll('.video[data-yt]').forEach(function (v) {

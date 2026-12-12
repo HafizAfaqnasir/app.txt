@@ -209,30 +209,65 @@
       </div>
     </section>
 
-    <!-- 3. BRANDS WE PROTECT (white) -->
-    <section class="brands" aria-labelledby="brands-title">
-      <div class="wrap brands-head">
-        <p class="label reveal" id="brands-title">Brands we protect</p>
-        <p class="brands-sub reveal">From restaurants to manufacturers, <strong>10,000+ businesses</strong> trust Orakser with their name.</p>
-      </div>
-      <div class="marquee">
-        <div class="marquee-track">
-          <img src="assets/img/clients/albaik.jpg" alt="Al Baik" width="284" height="141" loading="lazy">
-          <img src="assets/img/clients/sapphire.jpg" alt="Sapphire" width="420" height="93" loading="lazy">
-          <img src="assets/img/clients/scotch-brite.jpg" alt="Scotch-Brite" width="298" height="220" loading="lazy">
-          <img src="assets/img/clients/dreamworld.jpg" alt="Dreamworld Resort" width="420" height="171" loading="lazy">
-          <img src="assets/img/clients/dysin.jpg" alt="Dysin Automobiles" width="181" height="220" loading="lazy">
-          <img src="assets/img/clients/fixon.jpg" alt="Fixon Solar" width="420" height="174" loading="lazy">
-          <img src="assets/img/clients/client_4.jpg" alt="BRB Group" width="261" height="110" loading="lazy">
-          <img src="assets/img/clients/studex.jpg" alt="Studex" width="420" height="142" loading="lazy">
-          <img src="assets/img/clients/albaik.jpg" alt="" aria-hidden="true" width="284" height="141" loading="lazy">
-          <img src="assets/img/clients/sapphire.jpg" alt="" aria-hidden="true" width="420" height="93" loading="lazy">
-          <img src="assets/img/clients/scotch-brite.jpg" alt="" aria-hidden="true" width="298" height="220" loading="lazy">
-          <img src="assets/img/clients/dreamworld.jpg" alt="" aria-hidden="true" width="420" height="171" loading="lazy">
-          <img src="assets/img/clients/dysin.jpg" alt="" aria-hidden="true" width="181" height="220" loading="lazy">
-          <img src="assets/img/clients/fixon.jpg" alt="" aria-hidden="true" width="420" height="174" loading="lazy">
-          <img src="assets/img/clients/client_4.jpg" alt="" aria-hidden="true" width="261" height="110" loading="lazy">
-          <img src="assets/img/clients/studex.jpg" alt="" aria-hidden="true" width="420" height="142" loading="lazy">
+    <!-- 3. BRANDS WE PROTECT (white): copy left, logo orbit right -->
+    <section class="brands" id="brands" aria-labelledby="brands-title">
+      <div class="wrap brands-grid">
+        <div class="brands-copy">
+          <p class="label reveal">Brands we protect</p>
+          <h2 id="brands-title" class="h2 split">10,000+ businesses keep their name safe <em>with Orakser.</em></h2>
+          <p class="brands-sub reveal">Restaurants, textile houses, manufacturers, solar and auto brands. Different industries, one goal: nobody else gets to own their name.</p>
+          <ul class="brands-tags reveal" aria-label="Industries">
+            <li>Food and restaurants</li><li>Fashion and textile</li><li>Automobiles</li><li>Solar and energy</li><li>Hospitality</li><li>Retail and FMCG</li>
+          </ul>
+          <a class="btn btn-red magnetic js-race-wa reveal" href="https://wa.me/923000091881?text=Hello%20Orakser%2C%20I%20want%20to%20check%20if%20my%20brand%20name%20is%20free%20to%20register." target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Protect my brand next</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <div class="orbit reveal" id="orbit">
+          <svg class="orbit-svg" viewBox="0 0 600 600" aria-hidden="true">
+            <defs>
+              <linearGradient id="feedGrad" x1="1" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#E11D2E" stop-opacity="0"/><stop offset=".35" stop-color="#E11D2E"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+              <path id="chev" d="M-7 -8 L3 0 L-7 8" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </defs>
+            <circle class="orbit-track" cx="300" cy="300" r="240"/>
+            <circle class="orbit-flow" cx="300" cy="300" r="240"/>
+            <g class="orbit-chevs">
+              <use href="#chev" transform="translate(60 300) rotate(-90)"/>
+              <use href="#chev" transform="translate(300 60) rotate(0)"/>
+              <use href="#chev" transform="translate(540 300) rotate(90)"/>
+              <use href="#chev" transform="translate(130 130) rotate(-45)"/>
+              <use href="#chev" transform="translate(470 130) rotate(45)"/>
+              <use href="#chev" transform="translate(470 470) rotate(135)"/>
+            </g>
+            <!-- the feed line: comes in from the right, touches the ring at the bottom, trails off left -->
+            <path id="feed" class="orbit-feed" d="M720 470 C 600 520, 430 540, 300 540 S 60 540, -80 560"/>
+            <path class="orbit-feed-flow" d="M720 470 C 600 520, 430 540, 300 540 S 60 540, -80 560"/>
+            <g class="orbit-feed-chevs">
+              <use href="#chev"><animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#feed"/></animateMotion></use>
+              <use href="#chev"><animateMotion dur="3.2s" begin="-1.07s" repeatCount="indefinite" rotate="auto" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#feed"/></animateMotion></use>
+              <use href="#chev"><animateMotion dur="3.2s" begin="-2.13s" repeatCount="indefinite" rotate="auto" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#feed"/></animateMotion></use>
+            </g>
+            <g class="orbit-hatch"><path d="M-40 548 l14 -16 M-26 552 l14 -16 M-12 555 l14 -16 M2 557 l14 -16 M16 558 l14 -16 M30 558 l14 -16"/></g>
+          </svg>
+
+          <div class="orbit-core">
+            <svg class="orbit-core-text" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="coreCircle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#coreCircle">ORAKSER · BRANDS WE PROTECT · 10,000+ CLIENTS · SINCE 2010 ·</textPath></text></svg>
+            <div class="orbit-core-in" aria-live="polite">
+              <small>Now protecting</small>
+              <strong id="orbit-name">Sapphire</strong>
+              <span class="orbit-r">®</span>
+            </div>
+          </div>
+
+          <ul class="orbit-logos" id="orbit-logos">
+            <li data-name="Sapphire"><img src="assets/img/clients/sapphire.jpg" alt="Sapphire" width="420" height="93" loading="lazy"></li>
+            <li data-name="Al Baik"><img src="assets/img/clients/albaik.jpg" alt="Al Baik" width="284" height="141" loading="lazy"></li>
+            <li data-name="Scotch-Brite"><img src="assets/img/clients/scotch-brite.jpg" alt="Scotch-Brite" width="298" height="220" loading="lazy"></li>
+            <li data-name="Dreamworld"><img src="assets/img/clients/dreamworld.jpg" alt="Dreamworld Resort" width="420" height="171" loading="lazy"></li>
+            <li data-name="Dysin"><img src="assets/img/clients/dysin.jpg" alt="Dysin Automobiles" width="181" height="220" loading="lazy"></li>
+            <li data-name="Fixon Solar"><img src="assets/img/clients/fixon.jpg" alt="Fixon Solar" width="420" height="174" loading="lazy"></li>
+            <li data-name="BRB Group"><img src="assets/img/clients/client_4.jpg" alt="BRB Group" width="261" height="110" loading="lazy"></li>
+            <li data-name="Studex"><img src="assets/img/clients/studex.jpg" alt="Studex" width="420" height="142" loading="lazy"></li>
+          </ul>
         </div>
       </div>
     </section>
