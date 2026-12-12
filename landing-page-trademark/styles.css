@@ -570,11 +570,6 @@ em { font-style: italic; }
 .track-flow { fill: none; stroke: url(#trackGrad); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 26 14; animation: trackflow 1.4s linear infinite; }
 @keyframes trackflow { to { stroke-dashoffset: -40; } }
 .track-chevs use { stroke: #fff; }
-.track-label path { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 3 4; }
-.track-label.is-end path { stroke: var(--sky); }
-.track-label text { font: 700 13px var(--sans); letter-spacing: .14em; fill: var(--gold); }
-.track-label.is-end text { fill: #0E7CB4; }
-.track-label text.sub { font: 500 12px var(--sans); letter-spacing: .02em; fill: var(--muted); }
 .orbit-core { position: absolute; left: 45%; top: 44.2%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--navy-2), var(--navy-deep)); box-shadow: 0 40px 80px -30px rgba(7,18,38,.55), inset 0 0 0 1px rgba(56,189,248,.25); display: grid; place-items: center; color: #fff; }
 .orbit-core-text { position: absolute; inset: 6%; width: 88%; height: 88%; animation: spin 30s linear infinite reverse; }
 .orbit-core-text text { font: 600 10.5px var(--sans); letter-spacing: .22em; fill: rgba(255,255,255,.55); }
