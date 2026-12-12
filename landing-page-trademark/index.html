@@ -225,32 +225,22 @@
         <div class="orbit reveal" id="orbit">
           <svg class="orbit-svg" viewBox="0 0 600 600" aria-hidden="true">
             <defs>
-              <linearGradient id="feedGrad" x1="1" x2="0" y1="0" y2="0"><stop offset="0" stop-color="#E11D2E" stop-opacity="0"/><stop offset=".35" stop-color="#E11D2E"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+              <linearGradient id="trackGrad" gradientUnits="userSpaceOnUse" x1="660" y1="0" x2="95" y2="0"><stop offset="0" stop-color="#E11D2E"/><stop offset=".55" stop-color="#E11D2E"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
               <path id="chev" d="M-7 -8 L3 0 L-7 8" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
             </defs>
-            <circle class="orbit-track" cx="300" cy="300" r="240"/>
-            <circle class="orbit-flow" cx="300" cy="300" r="240"/>
-            <g class="orbit-chevs">
-              <use href="#chev" transform="translate(60 300) rotate(-90)"/>
-              <use href="#chev" transform="translate(300 60) rotate(0)"/>
-              <use href="#chev" transform="translate(540 300) rotate(90)"/>
-              <use href="#chev" transform="translate(130 130) rotate(-45)"/>
-              <use href="#chev" transform="translate(470 130) rotate(45)"/>
-              <use href="#chev" transform="translate(470 470) rotate(135)"/>
+            <path id="track" class="track-base" d="M 660 470 L 240 470 C 150 470, 95 380, 95 265 A 175 175 0 0 1 445 265 A 175 175 0 0 1 300 437"/>
+            <path class="track-flow" d="M 660 470 L 240 470 C 150 470, 95 380, 95 265 A 175 175 0 0 1 445 265 A 175 175 0 0 1 300 437"/>
+            <g class="track-chevs">
+              <use href="#chev"><animateMotion dur="8s" repeatCount="indefinite" rotate="auto"><mpath href="#track"/></animateMotion></use>
+              <use href="#chev"><animateMotion dur="8s" begin="-2s" repeatCount="indefinite" rotate="auto"><mpath href="#track"/></animateMotion></use>
+              <use href="#chev"><animateMotion dur="8s" begin="-4s" repeatCount="indefinite" rotate="auto"><mpath href="#track"/></animateMotion></use>
+              <use href="#chev"><animateMotion dur="8s" begin="-6s" repeatCount="indefinite" rotate="auto"><mpath href="#track"/></animateMotion></use>
             </g>
-            <!-- the feed line: comes in from the right, touches the ring at the bottom, trails off left -->
-            <path id="feed" class="orbit-feed" d="M720 470 C 600 520, 430 540, 300 540 S 60 540, -80 560"/>
-            <path class="orbit-feed-flow" d="M720 470 C 600 520, 430 540, 300 540 S 60 540, -80 560"/>
-            <g class="orbit-feed-chevs">
-              <use href="#chev"><animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#feed"/></animateMotion></use>
-              <use href="#chev"><animateMotion dur="3.2s" begin="-1.07s" repeatCount="indefinite" rotate="auto" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#feed"/></animateMotion></use>
-              <use href="#chev"><animateMotion dur="3.2s" begin="-2.13s" repeatCount="indefinite" rotate="auto" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#feed"/></animateMotion></use>
-            </g>
-            <g class="orbit-hatch"><path d="M-40 548 l14 -16 M-26 552 l14 -16 M-12 555 l14 -16 M2 557 l14 -16 M16 558 l14 -16 M30 558 l14 -16"/></g>
+            <g class="track-label"><path d="M560 484 V522"/><text x="560" y="544" text-anchor="middle">STARTING</text><text x="560" y="561" text-anchor="middle" class="sub">new brand, unprotected</text></g>
+            <g class="track-label is-end"><path d="M300 484 V522"/><text x="300" y="544" text-anchor="middle">ENDING: REGISTERED ®</text><text x="300" y="561" text-anchor="middle" class="sub">continuous moving</text></g>
           </svg>
 
           <div class="orbit-core">
-            <svg class="orbit-core-text" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="coreCircle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#coreCircle">ORAKSER · BRANDS WE PROTECT · 10,000+ CLIENTS · SINCE 2010 ·</textPath></text></svg>
             <div class="orbit-core-in" aria-live="polite">
               <small>Now protecting</small>
               <strong id="orbit-name">Sapphire</strong>

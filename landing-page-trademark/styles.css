@@ -566,33 +566,32 @@ em { font-style: italic; }
 
 .orbit { position: relative; width: 100%; max-width: 580px; aspect-ratio: 1; justify-self: center; }
 .orbit-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.orbit-track { fill: none; stroke: var(--line); stroke-width: 2; }
-.orbit-flow { fill: none; stroke: var(--sky); stroke-width: 2.5; stroke-dasharray: 2 22; stroke-linecap: round; animation: flow 2.4s linear infinite; opacity: .9; }
-@keyframes flow { to { stroke-dashoffset: -48; } }
-.orbit-chevs { stroke: var(--sky); transform-origin: 300px 300px; animation: spin 40s linear infinite; }
-.orbit-chevs use { stroke: var(--sky); }
-@keyframes spin { to { transform: rotate(360deg); } }
-.orbit-feed { fill: none; stroke: var(--line); stroke-width: 3; }
-.orbit-feed-flow { fill: none; stroke: url(#feedGrad); stroke-width: 3; stroke-dasharray: 60 18; stroke-linecap: round; animation: feed 1.6s linear infinite; }
-@keyframes feed { to { stroke-dashoffset: 78; } }
-.orbit-feed-chevs use { stroke: var(--gold); }
-.orbit-hatch path { stroke: var(--gold); stroke-width: 2.5; stroke-linecap: round; opacity: .55; }
-
-.orbit-core { position: absolute; left: 50%; top: 50%; width: 44%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--navy-2), var(--navy-deep)); box-shadow: 0 40px 80px -30px rgba(7,18,38,.55), inset 0 0 0 1px rgba(56,189,248,.25); display: grid; place-items: center; color: #fff; }
+.track-base { fill: none; stroke: var(--line); stroke-width: 10; stroke-linecap: round; }
+.track-flow { fill: none; stroke: url(#trackGrad); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 26 14; animation: trackflow 1.4s linear infinite; }
+@keyframes trackflow { to { stroke-dashoffset: -40; } }
+.track-chevs use { stroke: #fff; }
+.track-label path { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 3 4; }
+.track-label.is-end path { stroke: var(--sky); }
+.track-label text { font: 700 13px var(--sans); letter-spacing: .14em; fill: var(--gold); }
+.track-label.is-end text { fill: #0E7CB4; }
+.track-label text.sub { font: 500 12px var(--sans); letter-spacing: .02em; fill: var(--muted); }
+.orbit-core { position: absolute; left: 45%; top: 44.2%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--navy-2), var(--navy-deep)); box-shadow: 0 40px 80px -30px rgba(7,18,38,.55), inset 0 0 0 1px rgba(56,189,248,.25); display: grid; place-items: center; color: #fff; }
 .orbit-core-text { position: absolute; inset: 6%; width: 88%; height: 88%; animation: spin 30s linear infinite reverse; }
 .orbit-core-text text { font: 600 10.5px var(--sans); letter-spacing: .22em; fill: rgba(255,255,255,.55); }
 .orbit-core-in { position: relative; text-align: center; padding: 0 18%; }
 .orbit-core-in small { display: block; font: 600 10.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--sky); }
-.orbit-core-in strong { display: inline; font: 700 clamp(20px, 2.3vw, 30px)/1.1 var(--serif); }
+.orbit-core-in strong { display: inline; font: 700 clamp(17px, 1.9vw, 26px)/1.1 var(--serif); }
 .orbit-core-in strong.is-swap { animation: swap .55s var(--spring); display: inline-block; }
 .orbit-r { font-family: var(--serif); color: var(--gold); font-size: .9em; margin-left: 2px; vertical-align: super; }
 .orbit-core-in small + strong { margin-top: 10px; }
 
 .orbit-logos { position: absolute; inset: 0; }
-.orbit-logos li { position: absolute; left: 50%; top: 50%; width: 19%; aspect-ratio: 1; margin: -9.5% 0 0 -9.5%; border-radius: 50%; background: #fff; display: grid; place-items: center; padding: 3.2%; box-shadow: 0 18px 36px -18px rgba(7,18,38,.45), 0 0 0 1px var(--line); cursor: pointer; transition: box-shadow .4s, transform .5s var(--spring); will-change: left, top; }
-.orbit-logos img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.orbit-logos li.is-active { transform: scale(1.22); box-shadow: 0 24px 44px -18px rgba(225,29,46,.45), 0 0 0 3px var(--gold); z-index: 2; }
-.orbit-logos li:hover { transform: scale(1.18); }
+.orbit-logos li { --s: 1; position: absolute; left: 0; top: 0; width: 14%; aspect-ratio: 1; margin: -7% 0 0 -7%; border-radius: 50%; background: #fff; display: grid; place-items: center; padding: 2.4%; box-shadow: 0 18px 36px -18px rgba(7,18,38,.45), 0 0 0 1px var(--line); cursor: pointer; transform: scale(var(--s)); transition: box-shadow .4s; will-change: left, top, transform, opacity; }
+.orbit-logos img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: filter .6s, opacity .6s; }
+.orbit-logos li.is-line img { filter: grayscale(1); opacity: .55; }
+.orbit-logos li.is-active { box-shadow: 0 24px 44px -18px rgba(225,29,46,.45), 0 0 0 3px var(--gold); z-index: 2; }
+.orbit-logos li::after { content: "®"; position: absolute; right: -2px; top: -2px; width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--sky); color: #fff; font: 700 13px/1 var(--serif); display: grid; place-items: center; transform: scale(0); transition: transform .5s var(--spring); }
+.orbit-logos li.is-done::after { transform: scale(1); }
 
 /* 4. Services: glass cards with a cursor spotlight */
 .sec-head { max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
@@ -691,8 +690,8 @@ em { font-style: italic; }
   .race-row { grid-template-columns: 64px 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .orbit-chevs, .orbit-flow, .orbit-feed-flow, .orbit-core-text { animation: none; }
-  .orbit-feed-chevs { display: none; }
+  .track-flow, .orbit-core-text { animation: none; }
+  .track-chevs { display: none; }
   .split .w > span { transform: none; }
   .race-bar, .race-stamp, .race-result p { transition: none !important; }
   .race .is-you .race-bar { width: 72%; } .race .is-copy .race-bar { width: 100%; }

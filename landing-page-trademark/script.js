@@ -268,26 +268,43 @@
     steps.forEach(function (c) { pio.observe(c); });
   }
 
-  /* ---------- Brands: logos orbit clockwise; the one at the top is "now protecting" ---------- */
+  /* ---------- Brands: logos travel the track (line, then loop), continuously ----------
+     Start on the right as grey "unprotected" brands, move left, climb into the loop and turn
+     full colour. The one nearest the top of the loop is "Now protecting"; at the end of the
+     track each logo gets its ® and fades out while the next ones keep arriving. */
   (function () {
     var orbit = document.getElementById('orbit');
+    var track = document.getElementById('track');
     var items = Array.prototype.slice.call(document.querySelectorAll('#orbit-logos li'));
     var nameEl = document.getElementById('orbit-name');
-    if (!orbit || !items.length) return;
-    var n = items.length, R = 40;            // radius in % of the box (ring r=240 of 600)
-    var base = -Math.PI / 2, speed = (2 * Math.PI) / 40; // one turn per 40s, clockwise
-    var running = false, paused = false, last = 0, active = -1, forced = -1;
+    if (!orbit || !track || !items.length || !track.getTotalLength) return;
+    var L = track.getTotalLength();
+    var enter = 420 / L;                     // the straight line is 420 units long
+    var n = items.length, cycle = 48;        // seconds for one logo to run the whole track
+    var t = 0, running = false, paused = false, last = 0, active = -1, forced = -1;
+    var TOP = { x: 270, y: 90 };
 
     function place() {
-      var best = 0, bestD = 9;
+      var best = -1, bestD = 1e9;
       items.forEach(function (li, i) {
-        var a = base + i * 2 * Math.PI / n;
-        li.style.left = (50 + R * Math.cos(a)) + '%';
-        li.style.top = (50 + R * Math.sin(a)) + '%';
-        var d = Math.abs(Math.atan2(Math.sin(a + Math.PI / 2), Math.cos(a + Math.PI / 2)));
-        if (d < bestD) { bestD = d; best = i; }
+        var p = ((t / cycle) + i / n) % 1;
+        var pt = track.getPointAtLength(p * L);
+        li.style.left = (pt.x / 6) + '%';
+        li.style.top = (pt.y / 6) + '%';
+        var inLoop = p > enter + 0.03;
+        var grow = Math.min(1, Math.max(0, (p - enter) / 0.08));
+        li.style.setProperty('--s', (0.72 + 0.28 * grow).toFixed(3));
+        var fade = p < 0.04 ? p / 0.04 : p > 0.9 ? (1 - p) / 0.1 : 1;
+        li.style.opacity = fade.toFixed(3);
+        li.classList.toggle('is-line', !inLoop);
+        li.classList.toggle('is-done', p > 0.82);
+        if (inLoop && p < 0.82) {
+          var d = (pt.x - TOP.x) * (pt.x - TOP.x) + (pt.y - TOP.y) * (pt.y - TOP.y);
+          if (d < bestD) { bestD = d; best = i; }
+        }
       });
-      setActive(forced > -1 ? forced : best);
+      if (forced > -1) best = forced;
+      if (best > -1) setActive(best);
     }
     function setActive(i) {
       if (i === active) return;
@@ -296,18 +313,18 @@
       nameEl.textContent = items[i].dataset.name;
       nameEl.classList.remove('is-swap'); void nameEl.offsetWidth; nameEl.classList.add('is-swap');
     }
-    function tick(t) {
+    function tick(now) {
       if (!running) return;
-      if (last && !paused) base += speed * Math.min((t - last) / 1000, 0.05);
-      last = t; place();
+      if (last && !paused) t += Math.min((now - last) / 1000, 0.05);
+      last = now; place();
       requestAnimationFrame(tick);
     }
     items.forEach(function (li, i) {
-      li.addEventListener('mouseenter', function () { forced = i; paused = true; setActive(i); });
+      li.addEventListener('mouseenter', function () { forced = i; paused = true; place(); });
       li.addEventListener('mouseleave', function () { forced = -1; paused = false; });
-      li.addEventListener('click', function () { forced = i; setActive(i); });
+      li.addEventListener('click', function () { forced = i; place(); });
     });
-    place();
+    t = cycle * 0.02; place();
     if (reduceMotion || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function (en) {
       var vis = en[0].isIntersecting;
