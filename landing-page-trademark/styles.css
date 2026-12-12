@@ -570,18 +570,22 @@ em { font-style: italic; }
 .track-flow { fill: none; stroke: url(#trackGrad); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 26 14; animation: trackflow 1.4s linear infinite; }
 @keyframes trackflow { to { stroke-dashoffset: -40; } }
 .track-chevs use { stroke: #fff; }
-.orbit-core { position: absolute; left: 45%; top: 44.2%; width: 34%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--navy-2), var(--navy-deep)); box-shadow: 0 40px 80px -30px rgba(7,18,38,.55), inset 0 0 0 1px rgba(56,189,248,.25); display: grid; place-items: center; color: #fff; }
+.orbit-core { position: absolute; left: 46.67%; top: 41.67%; width: 38%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--navy-2), var(--navy-deep)); box-shadow: 0 40px 80px -30px rgba(7,18,38,.55), inset 0 0 0 1px rgba(56,189,248,.25); display: grid; place-items: center; color: #fff; }
 .orbit-core-text { position: absolute; inset: 6%; width: 88%; height: 88%; animation: spin 30s linear infinite reverse; }
 .orbit-core-text text { font: 600 10.5px var(--sans); letter-spacing: .22em; fill: rgba(255,255,255,.55); }
-.orbit-core-in { position: relative; text-align: center; padding: 0 18%; }
+.orbit-core-in { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 12%; }
+.orbit-core-logo { display: grid; place-items: center; width: 54%; aspect-ratio: 1; margin: 10px auto 10px; border-radius: 50%; background: #fff; padding: 6%; box-shadow: 0 0 0 4px rgba(56,189,248,.35), 0 16px 30px -12px rgba(0,0,0,.6); }
+.orbit-core-logo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.orbit-core-logo.is-swap { animation: pop .6s var(--spring); }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } }
 .orbit-core-in small { display: block; font: 600 10.5px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--sky); }
-.orbit-core-in strong { display: inline; font: 700 clamp(17px, 1.9vw, 26px)/1.1 var(--serif); }
+.orbit-core-in strong { display: inline; font: 700 clamp(15px, 1.6vw, 22px)/1.1 var(--serif); }
 .orbit-core-in strong.is-swap { animation: swap .55s var(--spring); display: inline-block; }
 .orbit-r { font-family: var(--serif); color: var(--gold); font-size: .9em; margin-left: 2px; vertical-align: super; }
-.orbit-core-in small + strong { margin-top: 10px; }
+
 
 .orbit-logos { position: absolute; inset: 0; }
-.orbit-logos li { --s: 1; position: absolute; left: 0; top: 0; width: 14%; aspect-ratio: 1; margin: -7% 0 0 -7%; border-radius: 50%; background: #fff; display: grid; place-items: center; padding: 2.4%; box-shadow: 0 18px 36px -18px rgba(7,18,38,.45), 0 0 0 1px var(--line); cursor: pointer; transform: scale(var(--s)); transition: box-shadow .4s; will-change: left, top, transform, opacity; }
+.orbit-logos li { --s: 1; position: absolute; left: 0; top: 0; width: 18%; aspect-ratio: 1; margin: -9% 0 0 -9%; border-radius: 50%; background: #fff; display: grid; place-items: center; padding: 1%; box-shadow: 0 18px 36px -18px rgba(7,18,38,.45), 0 0 0 1px var(--line); cursor: pointer; transform: scale(var(--s)); transition: box-shadow .4s; will-change: left, top, transform, opacity; }
 .orbit-logos img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: filter .6s, opacity .6s; }
 .orbit-logos li.is-line img { filter: grayscale(1); opacity: .55; }
 .orbit-logos li.is-active { box-shadow: 0 24px 44px -18px rgba(225,29,46,.45), 0 0 0 3px var(--gold); z-index: 2; }
@@ -676,8 +680,10 @@ em { font-style: italic; }
 }
 @media (max-width: 560px) {
   .orbit-core-text { display: none; }
-  .orbit-core-in { padding: 0 12%; }
-  .orbit-core-in small { font-size: 9px; letter-spacing: .12em; }
+  .orbit-core-in small { font-size: 8px; letter-spacing: .1em; }
+  .orbit-core-logo { margin: 5px auto; width: 50%; }
+  .orbit-core-in strong { font-size: 13px; }
+  .orbit-r { display: none; }
   .trust-grid dt { font-size: 11px; letter-spacing: .08em; }
   .p-step { padding: 22px; grid-template-columns: 48px 1fr; gap: 6px 16px; }
   .p-ico { width: 48px; height: 48px; }

@@ -282,7 +282,8 @@
     var enter = 420 / L;                     // the straight line is 420 units long
     var n = items.length, cycle = 48;        // seconds for one logo to run the whole track
     var t = 0, running = false, paused = false, last = 0, active = -1, forced = -1;
-    var TOP = { x: 270, y: 90 };
+    var TOP = { x: 280, y: 50 };
+    var logoEl = document.getElementById('orbit-logo');
 
     function place() {
       var best = -1, bestD = 1e9;
@@ -312,6 +313,10 @@
       items.forEach(function (li, k) { li.classList.toggle('is-active', k === i); });
       nameEl.textContent = items[i].dataset.name;
       nameEl.classList.remove('is-swap'); void nameEl.offsetWidth; nameEl.classList.add('is-swap');
+      if (logoEl) {
+        logoEl.src = items[i].querySelector('img').getAttribute('src');
+        var box = logoEl.parentNode; box.classList.remove('is-swap'); void box.offsetWidth; box.classList.add('is-swap');
+      }
     }
     function tick(now) {
       if (!running) return;
