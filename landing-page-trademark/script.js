@@ -211,7 +211,16 @@
   if (brandIn) brandIn.addEventListener('input', function () {
     var v = brandIn.value.trim().slice(0, 40) || 'Your Brand';
     brandOut.forEach(function (b) { b.textContent = v; });
+    setRaceWa();
   });
+  /* Race button goes straight to WhatsApp, with the brand name if typed */
+  var raceWa = document.querySelector('.js-race-wa');
+  function setRaceWa() {
+    if (!raceWa) return;
+    var name = brandIn ? brandIn.value.trim().slice(0, 40) : '';
+    raceWa.href = waLink('Hello Orakser, I want to check if my brand name' + (name ? ' "' + name + '"' : '') + ' is free to register, before someone else files it.');
+  }
+  setRaceWa();
 
   /* ---------- Services: cursor spotlight ---------- */
   document.querySelectorAll('.svc').forEach(function (c) {
