@@ -516,7 +516,7 @@ em { font-style: italic; }
 
 /* 1. Trust strip (white, bigger) */
 .trust { position: relative; z-index: 2; margin-top: clamp(-52px, -4vw, -30px); padding-bottom: clamp(32px, 4vw, 56px); background: linear-gradient(180deg, transparent 0 50%, var(--ground) 50%); }
-.trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff; border-radius: 16px; box-shadow: 0 30px 60px -30px rgba(7,18,38,.4); padding: clamp(18px, 2.2vw, 28px) 0; max-width: 1040px; margin-inline: auto; }
+.trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff; border-radius: 16px; box-shadow: 0 30px 60px -30px rgba(7,18,38,.4); padding: clamp(8px, 2.2vw, 1px) 0; max-width: 1040px; margin-inline: auto; }
 .trust-grid > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; align-items: center; text-align: center; padding: 6px 16px; }
 .trust-grid > div + div { border-left: 1px solid var(--line); }
 .trust-grid dd { font: 700 clamp(30px, 3vw, 42px)/1 var(--serif); color: var(--gold); font-variant-numeric: oldstyle-nums; letter-spacing: -.01em; }
