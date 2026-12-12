@@ -276,10 +276,9 @@
     var orbit = document.getElementById('orbit');
     var track = document.getElementById('track');
     var items = Array.prototype.slice.call(document.querySelectorAll('#orbit-logos li'));
-    var nameEl = document.getElementById('orbit-name');
     if (!orbit || !track || !items.length || !track.getTotalLength) return;
     var L = track.getTotalLength();
-    var enter = 420 / L;                     // the straight line is 420 units long
+    var enter = 400 / L;                     // the straight line is 400 units long
     var n = items.length, cycle = 48;        // seconds for one logo to run the whole track
     var t = 0, running = false, paused = false, last = 0, active = -1, forced = -1;
     var TOP = { x: 280, y: 50 };
@@ -311,10 +310,9 @@
       if (i === active) return;
       active = i;
       items.forEach(function (li, k) { li.classList.toggle('is-active', k === i); });
-      nameEl.textContent = items[i].dataset.name;
-      nameEl.classList.remove('is-swap'); void nameEl.offsetWidth; nameEl.classList.add('is-swap');
       if (logoEl) {
         logoEl.src = items[i].querySelector('img').getAttribute('src');
+        logoEl.alt = items[i].dataset.name;
         var box = logoEl.parentNode; box.classList.remove('is-swap'); void box.offsetWidth; box.classList.add('is-swap');
       }
     }

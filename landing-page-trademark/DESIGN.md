@@ -29,9 +29,9 @@ Screenshot:  The visitor's own brand name on the register card with the sky-blue
   bigger red numbers), Risk (dark, "filing race": you used the name longer, the copycat filed
   first and becomes owner; shows the brand typed in the hero form), Brands we protect (white:
   copy left, logo track right, from the client sketch: logos start on the right as small grey
-  "unprotected" brands, move left along a line, climb into a loop and turn full colour, get a ®
+  "unprotected" brands, move left along a line, climb into a perfect circle (the line meets it at the bottom) and turn full colour, get a ®
   badge near the end and fade out while new ones keep arriving; the one nearest the top of the
-  loop shows its name in the navy seal; hover pauses), Services (dark glass cards with cursor spotlight), Process (white, sticky aside
+  circle is shown (logo only) in the navy seal; hover pauses), Services (dark glass cards with cursor spotlight), Process (white, sticky aside
   with 01/05 counter, progress bar and an "estimated time" ring that updates as each step
   reaches mid-screen), Proof (dark, YouTube shorts facades + reviews), FAQ (white), Closer (dark).
 - Motion: headings rise word by word, spring overshoot on cards and buttons, magnetic red

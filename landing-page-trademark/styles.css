@@ -566,15 +566,16 @@ em { font-style: italic; }
 
 .orbit { position: relative; width: 100%; max-width: 580px; aspect-ratio: 1; justify-self: center; }
 .orbit-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.track-motion { fill: none; stroke: none; }
 .track-base { fill: none; stroke: var(--line); stroke-width: 10; stroke-linecap: round; }
 .track-flow { fill: none; stroke: url(#trackGrad); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 26 14; animation: trackflow 1.4s linear infinite; }
 @keyframes trackflow { to { stroke-dashoffset: -40; } }
 .track-chevs use { stroke: #fff; }
-.orbit-core { position: absolute; left: 46.67%; top: 41.67%; width: 38%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--navy-2), var(--navy-deep)); box-shadow: 0 40px 80px -30px rgba(7,18,38,.55), inset 0 0 0 1px rgba(56,189,248,.25); display: grid; place-items: center; color: #fff; }
+.orbit-core { position: absolute; left: 46.67%; top: 41.67%; width: 40%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 30% 25%, var(--navy-2), var(--navy-deep)); box-shadow: 0 40px 80px -30px rgba(7,18,38,.55), inset 0 0 0 1px rgba(56,189,248,.25); display: grid; place-items: center; color: #fff; }
 .orbit-core-text { position: absolute; inset: 6%; width: 88%; height: 88%; animation: spin 30s linear infinite reverse; }
 .orbit-core-text text { font: 600 10.5px var(--sans); letter-spacing: .22em; fill: rgba(255,255,255,.55); }
-.orbit-core-in { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 12%; }
-.orbit-core-logo { display: grid; place-items: center; width: 54%; aspect-ratio: 1; margin: 10px auto 10px; border-radius: 50%; background: #fff; padding: 6%; box-shadow: 0 0 0 4px rgba(56,189,248,.35), 0 16px 30px -12px rgba(0,0,0,.6); }
+.orbit-core-in { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+.orbit-core-logo { display: grid; place-items: center; width: 72%; aspect-ratio: 1; margin: 0; border-radius: 50%; background: #fff; padding: 8%; box-shadow: 0 0 0 4px rgba(56,189,248,.35), 0 16px 30px -12px rgba(0,0,0,.6); }
 .orbit-core-logo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .orbit-core-logo.is-swap { animation: pop .6s var(--spring); }
 @keyframes pop { from { transform: scale(.6); opacity: 0; } }
@@ -681,7 +682,6 @@ em { font-style: italic; }
 @media (max-width: 560px) {
   .orbit-core-text { display: none; }
   .orbit-core-in small { font-size: 8px; letter-spacing: .1em; }
-  .orbit-core-logo { margin: 5px auto; width: 50%; }
   .orbit-core-in strong { font-size: 13px; }
   .orbit-r { display: none; }
   .trust-grid dt { font-size: 11px; letter-spacing: .08em; }
