@@ -297,6 +297,8 @@ em { font-style: italic; }
 .chat-launcher:hover { background: var(--navy); transform: translateY(-2px); }
 .chat-launcher[aria-expanded="true"] { display: none; }
 .chat-launcher-text { display: inline-block; max-width: 160px; overflow: hidden; white-space: nowrap; transition: max-width .4s var(--ease), opacity .3s; }
+.chat { transition: opacity .4s var(--ease), transform .5s var(--ease); }
+.chat.is-top { opacity: 0; transform: translateY(24px); pointer-events: none; }
 .chat.is-compact .chat-launcher { padding-right: 8px; gap: 0; }
 .chat.is-compact .chat-launcher-text { max-width: 0; opacity: 0; }
 .chat.is-compact .chat-launcher:hover, .chat.is-compact .chat-launcher:focus-visible { padding-right: 20px; gap: 12px; }
@@ -698,4 +700,45 @@ em { font-style: italic; }
   .race .is-you .race-bar { width: 72%; } .race .is-copy .race-bar { width: 100%; }
   .race-stamp { transform: rotate(-8deg); opacity: 1; } .race-result p { opacity: 1; }
   .p-step { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   COMPACT HERO: the whole first screen fits a normal laptop
+   (1366x768 and up) without scrolling
+   ============================================================ */
+.hero { padding-top: clamp(20px, 2.4vw, 40px); padding-bottom: clamp(64px, 6vw, 84px); }
+.hero-grid { grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(28px, 4.5vw, 72px); }
+.kicker { font-size: 11.5px; padding: 6px 12px; }
+.hero-title { font-size: clamp(32px, 3.5vw, 52px); line-height: 1.05; letter-spacing: -0.025em; margin-top: 16px; max-width: 15em; }
+.hero-sub { font-size: clamp(15px, 1.1vw, 17px); line-height: 1.55; margin-top: 14px; max-width: 36em; }
+.hero-copy .proof-points { margin-top: 16px; gap: 6px 22px; font-size: 14px; color: rgba(255,255,255,.8); }
+
+.register { margin-top: 22px; padding: 14px 20px 14px; max-width: 600px; }
+.register-head { font-size: 10.5px; padding-bottom: 10px; }
+.register-mark { font-size: clamp(28px, 2.8vw, 40px); padding: 10px 96px 8px 0; }
+.register-fields div { padding-top: 8px; }
+.register-fields dt { font-size: 10.5px; }
+.register-fields dd { font-size: 13.5px; margin-top: 2px; }
+.seal { width: 80px; height: 80px; top: 38px; right: 18px; }
+
+.hero-side { display: flex; flex-direction: column; align-items: stretch; gap: 12px; justify-self: end; width: 100%; max-width: 360px; }
+.form-card { position: static; max-width: none; padding: 20px 22px 16px; }
+.form-card h2, .form-card h3 { font-size: 24px; margin-top: 8px; }
+.form-note { font-size: 13.5px; margin-top: 4px; }
+.lead-form { margin-top: 14px; gap: 10px; }
+.field label { font-size: 12.5px; margin-bottom: 4px; }
+.field input { height: 42px; font-size: 15px; }
+.lead-form .btn { min-height: 46px; }
+.form-fine { margin-top: 10px; font-size: 12px; }
+.hero-side .proof-logos { justify-content: space-between; gap: 8px; flex-wrap: nowrap; flex: none; }
+.hero-side .proof-logos li { width: 52px; height: 52px; padding: 7px; }
+.hero-side .proof-logos img { height: 34px; }
+
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero-side { display: contents; }
+  .hero-title { max-width: none; }
+  .proof-points { order: 6; }
+  .hero-side .proof-logos { order: 7; margin-top: 20px; justify-content: flex-start; flex-wrap: wrap; }
+  .hero-copy .proof-points { order: 6; margin-top: 20px; flex-direction: column; }
 }

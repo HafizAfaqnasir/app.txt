@@ -24,13 +24,20 @@
     header.classList.toggle('is-hidden', y > 400 && y > lastY + 4);
     if (y < lastY - 4 || y < 400) header.classList.remove('is-hidden');
     var chatEl = document.getElementById('chat');
-    if (chatEl) chatEl.classList.toggle('is-compact', y > 300);
+    if (chatEl) {
+      chatEl.classList.toggle('is-compact', y > 300);
+      // On desktop the hero form is the first contact point; the chat button waits until
+      // the visitor scrolls, so it never covers the logos under the form (opens anyway if in use).
+      var panelOpen = !document.getElementById('chat-panel').hidden;
+      chatEl.classList.toggle('is-top', y < 160 && window.innerWidth > 900 && !panelOpen);
+    }
     lastY = y;
     ticking = false;
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
   }, { passive: true });
+  onScroll();
 
   /* ---------- Reveals ---------- */
   var revealEls = document.querySelectorAll('.reveal');
@@ -477,6 +484,7 @@
 
   function openChat() {
     panel.hidden = false;
+    document.getElementById('chat').classList.remove('is-top');
     launcher.setAttribute('aria-expanded', 'true');
     teaser.hidden = true;
     try { sessionStorage.setItem('ork-teaser', '1'); } catch (e) {}
