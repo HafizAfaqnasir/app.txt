@@ -2,7 +2,9 @@
 (function () {
   'use strict';
 
-  var WA_NUMBER = '923000091881';
+  // WhatsApp number comes from <meta name="orakser-whatsapp"> in index.html (swap it there for testing).
+  var waMeta = document.querySelector('meta[name="orakser-whatsapp"]');
+  var WA_NUMBER = (waMeta && waMeta.content.replace(/\D/g, '')) || '923000091881';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
 
@@ -14,6 +16,33 @@
     return /^(\+?92|0)?3\d{9}$/.test(d);
   }
   function clean(v) { return String(v || '').trim().replace(/\s+/g, ' '); }
+
+  /* ---------- Lead reference + backend ----------
+     One ID per lead (e.g. ORK-261217-7KQ2MX). It goes into the WhatsApp message, the lead
+     email and the database row, so the team can match all three. */
+  var ID_CHARS = '23456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function makeLeadId() {
+    var d = new Date().toISOString().slice(2, 10).replace(/-/g, '');
+    var r = '', bytes = new Uint8Array(6);
+    (window.crypto || window.msCrypto).getRandomValues(bytes);
+    for (var i = 0; i < bytes.length; i++) r += ID_CHARS[bytes[i] % ID_CHARS.length];
+    return 'ORK-' + d + '-' + r;
+  }
+  function sendLead(payload) {
+    payload.page = location.href.slice(0, 300);
+    try {
+      return fetch('/api/lead', {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json().catch(function () { return {}; }); })
+        .catch(function () { return {}; });
+    } catch (e) { return Promise.resolve({}); }
+  }
+  // Static WhatsApp links in the page follow the configured number too.
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+    a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + WA_NUMBER);
+  });
 
   /* ---------- Header: border on scroll, hide on scroll down ---------- */
   var header = document.getElementById('site-header');
@@ -147,8 +176,10 @@
 
       var card = form.closest('.form-card');
       var plan = card.dataset.plan;
+      var leadId = makeLeadId();
       var lines = [
         'Hello Orakser, I would like a free trademark clearance check.',
+        'Ref: ' + leadId,
         'Brand: ' + clean(brand.value),
         'Name: ' + clean(name.value),
         'WhatsApp: ' + clean(phone.value)
@@ -157,11 +188,31 @@
       lines.push('Source: ' + form.dataset.source);
       var link = waLink(lines.join('\n'));
 
+      // Email + database (same reference). WhatsApp opens regardless of the result.
+      var hp = form.elements.website;
+      sendLead({
+        id: leadId, brand: clean(brand.value), name: clean(name.value), phone: clean(phone.value),
+        plan: plan || null, source: form.dataset.source, website: hp ? hp.value : ''
+      }).then(function (r) {
+        if (r && r.id && r.id !== leadId) {
+          ref.textContent = r.id;
+          done.querySelector('.done-wa').href = waLink(lines.join('\n').replace(leadId, r.id));
+        }
+      });
+
       var done = card.querySelector('.form-done');
       done.querySelector('.done-name').textContent = clean(name.value).split(' ')[0];
       var db = done.querySelector('.done-brand');
       if (db) db.textContent = clean(brand.value);
       done.querySelector('.done-wa').href = link;
+      var ref = done.querySelector('.done-ref strong');
+      if (!ref) {
+        var refP = document.createElement('p'); refP.className = 'done-ref';
+        refP.appendChild(document.createTextNode('Your reference: '));
+        ref = document.createElement('strong'); refP.appendChild(ref);
+        done.insertBefore(refP, done.querySelector('.done-wa'));
+      }
+      ref.textContent = leadId;
       form.hidden = true;
       done.hidden = false;
       if (card.querySelector('h2')) card.querySelector('h2').hidden = true;
@@ -452,8 +503,11 @@
   function finish() {
     setInput(false);
     say('Thank you. Here is your request. Tap below to send it to your advocate on WhatsApp.', function () {
+      var leadId = makeLeadId();
+      sendLead({ id: leadId, brand: data.brand, name: data.name, phone: data.phone, category: data.category, source: 'Website chat' });
       var text = [
         'Hello Orakser, I would like a free trademark clearance check.',
+        'Ref: ' + leadId,
         'Brand: ' + data.brand,
         'Category: ' + data.category,
         'Name: ' + data.name,
@@ -463,7 +517,7 @@
       var card = el('div', 'msg msg-summary');
       card.appendChild(el('strong', null, 'Clearance check request'));
       var dl = el('dl');
-      [['Brand', data.brand], ['Category', data.category], ['Name', data.name], ['WhatsApp', data.phone]].forEach(function (r) {
+      [['Reference', leadId], ['Brand', data.brand], ['Category', data.category], ['Name', data.name], ['WhatsApp', data.phone]].forEach(function (r) {
         dl.appendChild(el('dt', null, r[0])); dl.appendChild(el('dd', null, r[1]));
       });
       card.appendChild(dl);

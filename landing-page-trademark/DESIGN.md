@@ -48,3 +48,9 @@ Screenshot:  The visitor's own brand name on the register card with the sky-blue
 - No auto-opening popup. Every CTA scrolls to the nearest form and focuses the first field.
 - Chat is a guided chatbot: brand, category, name, WhatsApp number (validated), then a
   pre-filled WhatsApp hand-off. The launcher shows no phone number.
+
+## Lead backend
+- `api/lead.js` saves each lead to Postgres (`db/schema.sql`) and emails it over SMTP.
+- One reference ID (`ORK-YYMMDD-XXXXXX`) is shared by the WhatsApp text, thank-you screen, email and DB row.
+- Spam guard: hidden `website` honeypot field and 5 leads per IP per 10 minutes.
+- WhatsApp number lives in the `orakser-whatsapp` meta tag in `index.html`.

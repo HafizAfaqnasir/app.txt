@@ -1,0 +1,16 @@
+{
+  "name": "orakser-trademark-landing",
+  "private": true,
+  "description": "Orakser trademark landing page with lead API (email + Postgres)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "smtp-server": "^3.13.6"
+  }
+}
