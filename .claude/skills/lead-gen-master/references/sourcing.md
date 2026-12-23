@@ -84,6 +84,8 @@ Filter: rating 3.5+, 5+ reviews (4.0+ if the pitch is "great reviews, weak websi
 | Software / ERP | Hiring data-entry staff, spreadsheets in job ads, legacy systems named | Fewer manual hours and errors |
 | 3D / real estate | No walkthroughs or renders | Sell units before completion |
 
+**Verify in a rendered browser, not just the HTML.** Page source contains hidden text, fallbacks and duplicates for other screen sizes. Open the page at phone and desktop width and confirm that a visitor really sees the problem. Forms may be loaded by script, so "no form" in the source is not proof. Never submit a real form as a test. If a site blocks you, park the lead; do not guess its gap.
+
 State only what you verified. "I couldn't find an online booking option on your site" is safer than "you have no booking system".
 
 ## Cleaning
@@ -93,3 +95,4 @@ State only what you verified. "I couldn't find an online booking option on your 
 - Phone validation (ClearoutPhone) separates mobile and landline
 - Keep a 10–20% buffer for removals
 - Keep source and date for each record
+- For 200+ leads, weekly campaigns, custom scrapers or a database, read `gtm-engineering.md`

@@ -18,7 +18,7 @@ Never cold email at volume from the main domain or a personal Gmail.
 1. Buy secondary domains like the brand (getbrand.com, trybrand.co), redirecting to the main site
 2. Create Google Workspace or Microsoft 365 inboxes
 3. Set SPF, DKIM, DMARC on every domain and test
-4. Warm up at least 14 days
+4. Warm up 3 weeks (14 days is the bare minimum) and keep warmup running afterwards
 5. Ramp up: 5–10 a day per inbox, then more. Ceiling 30 per inbox per day, including follow-ups
 6. Send in business hours, prospect's time zone, spaced 2–3 minutes. First touch Monday morning; at volume, Monday–Friday 7–9 AM
 
@@ -51,6 +51,8 @@ Flow: load approved leads → create inactive → show sample, sender, schedule 
 | Booked | 20% of interested |
 
 Do the maths for the user: 300 dials ≈ 15 conversations ≈ 1–2 interested ≈ 0.3 bookings, or one booking every 3–4 days at these rates. Warm calls to people who replied convert far better. Business numbers from Google profiles connect better than private mobiles.
+
+**Parallel dialers** call several numbers at once. They can leave silent calls and trigger US abandoned-call and autodialer rules. Use a one-line dialer unless a lawyer has cleared it.
 
 **Speed to lead**: respond in under 5 minutes to any positive reply. Set an alert to phone.
 
@@ -86,7 +88,8 @@ Title: "How [ICP] can [outcome]", without unsupported numbers. 30 minutes: probl
 | Verification | MillionVerifier, NeverBounce, Mail Tester Ninja, ClearoutPhone (phone) |
 | Sending | Instantly, Smartlead, QuickMail, Apollo |
 | CRM / local | GoHighLevel |
-| Automation | n8n, ManyChat, Composio |
+| Automation | n8n, Make, Trigger.dev, ManyChat, Composio |
+| Database / system build | Supabase, Turso: see `gtm-engineering.md` |
 | Video / reporting | Loom / Looker Studio, Google Sheets |
 
 Beginner stack: Apollo + Google Sheets + one Workspace inbox + Loom. Add tools only when a limit is reached.

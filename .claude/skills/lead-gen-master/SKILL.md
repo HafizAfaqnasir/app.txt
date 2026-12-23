@@ -25,9 +25,11 @@ Do not load everything. Read the file for the phase you are in.
 | `references/outreach-copy.md` | Before writing any message (always, in a full run) |
 | `references/channel-ops.md` | Setting up sending, LinkedIn, cold calling, inbound/DM, ads, webinars, team, tools, legal limits |
 | `references/sales-and-delivery.md` | A lead replied; sales call, objections, closing, onboarding, retention |
+| `references/gtm-engineering.md` | 200+ leads, weekly or multi-client campaigns, own scrapers/database/agents, cutting tool cost, attribution |
+| `references/framework-index.md` | User names a framework, asks for "all frameworks", or you need to choose one |
 | `references/source-notes.md` | User asks why a number or rule differs from their training material |
 
-`scripts/leads.py` cleans, scores, checks and schedules the lead sheet. Run it with `python3`; it needs no installs.
+`assets/schema.sql` creates the lead and attribution database. `scripts/leads.py` cleans, scores, checks and schedules the lead sheet. Run it with `python3`; it needs no installs.
 
 ## Step 0: Intake
 
@@ -59,6 +61,8 @@ The observable gaps matter most. They decide what to search for and become the f
 
 ## Step 2: Choose sources and find leads
 
+Pre-flight: if there is an earlier sheet or database, skip people already contacted, opted out, or enriched in the last 30 days.
+
 Check which tools actually exist in this session before planning; look for deferred tools and connectors too. Pick by ICP:
 
 | ICP | Primary source | Supporting source |
@@ -81,10 +85,12 @@ Collect about 1.5× the requested number, since some will fail qualification. Ke
 
 ## Step 3: Enrich and qualify
 
+Work from cheap to expensive: company basics → technology on the site → right person → signals and gap. Stop at the first layer a company fails.
+
 For each candidate:
 
 1. Find the decision maker and contact details. Waterfall: primary database → second provider (Hunter, RocketReach, Dropcontact, Snov) → company site/team page → contact form marked "Attn: [Name]".
-2. Open the website or listing and look for the observable gaps. Record **what you saw and where** in `gap` and `gap_evidence`. A gap you did not observe is a guess: leave it out.
+2. Open the website or listing and look for the observable gaps. Confirm it in a rendered browser when one is available, since page source includes text visitors never see. Record **what you saw and where** in `gap` and `gap_evidence`. A gap you did not observe is a guess: leave it out.
 3. Look for a recent trigger: funding, launch, hiring, new location, new packaging, review complaints.
 4. Score out of 100:
 
@@ -166,4 +172,5 @@ Not every request is a full run. Go straight to what is asked:
 - "No portfolio, no clients" → no-portfolio plan in `niche-and-offer.md`, then a 10-lead run
 - "Set up my cold email system" → `channel-ops.md`
 - "Low replies" → diagnose in order: deliverability, list fit, first line, offer, CTA. Change one at a time.
+- "Build me a lead system / automate it / cut my Clay cost" → `gtm-engineering.md`: answer the five design questions, write a spec, test on 10 rows
 - "Weekly campaign" → rerun with the previous sheet as `--exclude`; report sent, bounce, reply, positive reply, calls booked

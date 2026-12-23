@@ -1,6 +1,6 @@
 # Outreach copy
 
-Contents: email rules · examples · templates · follow-ups · LinkedIn · calls · ABM drip · video audit · DM setter · QA
+Contents: email rules · examples · trust playbook · templates · follow-ups · LinkedIn · calls · ABM drip · video audit · DM setter · QA
 
 `[Brackets]` are slots. `{PROOF}` may only be filled with a real result supplied by the user; otherwise delete that sentence.
 
@@ -26,6 +26,19 @@ Good:
 > Homeowners who find a leak at night will likely message whoever has a form. A short quote form with an instant text back would catch them.
 >
 > Want me to send a 2-minute video showing where I'd put it?
+
+## Five-stage trust playbook
+The material calls this the "cult" model. Keep the useful part, which is relevance and small steps, and drop pressure and manipulation.
+
+1. **Buying signal**: write to companies in transition (funding, hiring, new leader, new tool)
+2. **Small ask**: a yes to a one-page doc or short video, not a 30-minute call
+3. **Common enemy**: name a frustration you both see. Aim at a **situation**, never a named competitor or the reader: "Paying a monthly fee and still guessing which ads bring calls?"
+4. **Speed to lead**: a positive reply gets an answer within 5 minutes, then ask permission to call
+5. **Lookalike proof**: one real result from a client like them. None yet? Leave this stage out
+
+> Hi [First], saw [Company] is hiring its first [role]. That's usually when [shared frustration] starts to show. I put the fix on one page for [niche] teams. Want me to send it?
+
+Use a common enemy only when the signal or gap supports it. Otherwise it becomes a generic pain line.
 
 ## Templates
 **Packaging and social**
